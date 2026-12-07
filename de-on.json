@@ -1,0 +1,1326 @@
+[
+ {
+  "ten": "Đề ôn A",
+  "cau": [
+   {
+    "nhan": "Câu 1",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Tập hợp B = {x ∈ ℕ* | x ≤ 5} được viết là"
+    ],
+    "dung": "{1; 2; 3; 4; 5}",
+    "sai": [
+     "{0; 1; 2; 3; 4; 5}",
+     "{1; 2; 3; 4}",
+     "{0; 1; 2; 3; 4}"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "ℕ* không có số 0; x ≤ 5 nên lấy cả 5."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "tap",
+     []
+    ]
+   },
+   {
+    "nhan": "Câu 2",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Số nào sau đây là ước của 42?"
+    ],
+    "dung": "14",
+    "sai": [
+     "84",
+     "8",
+     "9"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "42 : 14 = 3. Số 84 là bội của 42."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "chia",
+     "42"
+    ]
+   },
+   {
+    "nhan": "Câu 3",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Hình nào sau đây có tâm đối xứng?"
+    ],
+    "dung": "Hình thoi",
+    "sai": [
+     "Hình tam giác đều",
+     "Hình thang cân",
+     "Hình ngũ giác đều"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "Tâm đối xứng của hình thoi là giao điểm hai đường chéo."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "quay"
+    ]
+   },
+   {
+    "nhan": "Câu 4",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Hình ảnh nào sau đây trong tự nhiên thể hiện rõ tính đối xứng?"
+    ],
+    "dung": "Bông tuyết",
+    "sai": [
+     "Vũng nước đổ trên sàn",
+     "Mảnh giấy xé dở",
+     "Đống cát"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "Bông tuyết có trục đối xứng và tâm đối xứng."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "guong"
+    ]
+   },
+   {
+    "nhan": "Câu 5",
+    "phan": "Trắc nghiệm đúng sai",
+    "diem": "1,0",
+    "de": [
+     "Quy ước tầng trệt của một toà nhà là tầng 0. Bác An gửi xe ở tầng hầm thứ hai và làm việc ở tầng 7."
+    ],
+    "y": [
+     [
+      "Tầng hầm thứ hai được biểu diễn bởi số nguyên −2.",
+      true
+     ],
+     [
+      "Số đối của số −2 là −2.",
+      false
+     ],
+     [
+      "Trên trục số nằm ngang, điểm −2 nằm bên trái điểm 7.",
+      true
+     ],
+     [
+      "Từ tầng 7 đi xuống 9 tầng thì đến tầng −2.",
+      true
+     ]
+    ],
+    "h": [
+     "truc",
+     [
+      -2,
+      7
+     ]
+    ],
+    "giai": [
+     [
+      "a)",
+      [
+       "Tầng dưới tầng 0 dùng số âm."
+      ],
+      "Đúng"
+     ],
+     [
+      "b)",
+      [
+       "Số đối của −2 là 2."
+      ],
+      "Sai"
+     ],
+     [
+      "c)",
+      [
+       "Vì −2 < 7."
+      ],
+      "Đúng"
+     ],
+     [
+      "d)",
+      [
+       "7 − 9 = −2."
+      ],
+      "Đúng"
+     ]
+    ],
+    "ghi": "Đúng 1 ý: 0,1 điểm · 2 ý: 0,25 · 3 ý: 0,5 · cả 4 ý: 1,0 điểm."
+   },
+   {
+    "nhan": "Câu 6",
+    "phan": "Trả lời ngắn",
+    "diem": "0,5",
+    "de": [
+     "Tìm số nguyên âm lớn nhất là bội của 13."
+    ],
+    "kq": "−13",
+    "giai": [
+     [
+      "",
+      [
+       "Bội nguyên âm của 13: −13; −26; … Lớn nhất là −13."
+      ],
+      "0,5"
+     ]
+    ],
+    "h": [
+     "truc",
+     [
+      0
+     ]
+    ]
+   },
+   {
+    "nhan": "Câu 7",
+    "phan": "Trả lời ngắn",
+    "diem": "0,5",
+    "de": [
+     "Cho lục giác đều ABCDEF có đường chéo chính BE = 7 cm. Tính tổng độ dài ba đường chéo chính (đơn vị: cm)."
+    ],
+    "kq": "21",
+    "giai": [
+     [
+      "",
+      [
+       "Ba đường chéo chính bằng nhau: 7 . 3 = 21."
+      ],
+      "0,5"
+     ]
+    ],
+    "h": [
+     "da",
+     6
+    ]
+   },
+   {
+    "nhan": "Bài 1",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "truc",
+     [
+      8,
+      -13,
+      0,
+      -4,
+      6,
+      -20
+     ]
+    ],
+    "de": [
+     "Cho các số: 8; −13; 0; −4; 6; −20.",
+     "a) Số nào là số nguyên âm? Số nào là số nguyên dương?",
+     "b) Sắp xếp các số trên theo thứ tự tăng dần."
+    ],
+    "giai": [
+     [
+      "1a",
+      [
+       "Số nguyên âm: −13; −4; −20.",
+       "Số nguyên dương: 8; 6."
+      ],
+      "0,5"
+     ],
+     [
+      "1b",
+      [
+       "Tăng dần: −20; −13; −4; 0; 6; 8.",
+       "(Đúng thứ tự ba số âm được 0,25 điểm.)"
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 2",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "thutu"
+    ],
+    "de": [
+     "Thực hiện phép tính:",
+     "a) (−52) + 19 − (−12)",
+     "b) (−36) . 73 + (−36) . 27"
+    ],
+    "giai": [
+     [
+      "2a",
+      [
+       "= (−52) + 19 + 12",
+       "= −21"
+      ],
+      "0,5"
+     ],
+     [
+      "2b",
+      [
+       "= (−36) . (73 + 27)",
+       "= (−36) . 100 = −3 600"
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 3",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "can",
+     "5x − 8",
+     "−43"
+    ],
+    "de": [
+     "Tìm x, biết:",
+     "a) x ∈ B(7) và 30 &lt; x &lt; 65",
+     "b) 5 . x − 8 = −43 (x ∈ ℤ)"
+    ],
+    "giai": [
+     [
+      "3a",
+      [
+       "B(7) = {0; 7; 14; 21; 28; 35; 42; 49; 56; 63; 70; …}",
+       "Vì 30 &lt; x &lt; 65 nên x ∈ {35; 42; 49; 56; 63}"
+      ],
+      "0,5"
+     ],
+     [
+      "3b",
+      [
+       "5 . x = −43 + 8 = −35",
+       "x = (−35) : 5 = −7"
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 4",
+    "phan": "Tự luận",
+    "diem": "1,25",
+    "de": [
+     "Số cây một trường chuẩn bị trồng trong khoảng từ 150 đến 200 cây. Xếp thành từng bó 9 cây, 12 cây hoặc 15 cây đều vừa đủ. Tính số cây."
+    ],
+    "h": [
+     "bo",
+     "9",
+     "12",
+     "15"
+    ],
+    "giai": [
+     [
+      "4",
+      [
+       "Gọi số cây là x (x ∈ ℕ*, 150 ≤ x ≤ 200).",
+       "Vì xếp theo 9, 12, 15 đều vừa đủ nên x ∈ BC(9, 12, 15).",
+       "9 = 3<sup>2</sup>; 12 = 2<sup>2</sup> . 3; 15 = 3 . 5",
+       "BCNN(9, 12, 15) = 2<sup>2</sup> . 3<sup>2</sup> . 5 = 180",
+       "x ∈ B(180); vì 150 ≤ x ≤ 200 nên x = 180.",
+       "Vậy số cây là 180 cây."
+      ],
+      "1,25"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 5.1",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "ve_hinh",
+     "cn",
+     6,
+     4
+    ],
+    "de": [
+     "a) Vẽ hình chữ nhật ABCD có AB = 6 cm, AD = 4 cm.",
+     "b) Vẽ tất cả các trục đối xứng của hình vừa vẽ."
+    ],
+    "giai": [
+     [
+      "5.1a",
+      [
+       "Vẽ đúng hình chữ nhật ABCD có AB = 6 cm, AD = 4 cm."
+      ],
+      "0,5"
+     ],
+     [
+      "5.1b",
+      [
+       "2 trục đi qua trung điểm hai cạnh đối diện (mỗi trục 0,25 điểm). Đường chéo không phải trục đối xứng."
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 5.2",
+    "phan": "Tự luận",
+    "diem": "1,25",
+    "h": [
+     "manh",
+     "14 m",
+     "9 m",
+     "bồn hoa"
+    ],
+    "de": [
+     "Một mảnh vườn hình chữ nhật dài 14 m, rộng 9 m. Trong vườn có bồn hoa hình vuông cạnh 4 m, phần còn lại trồng rau.",
+     "a) Rào xung quanh và chừa lại một cửa ra vào rộng 2 m. Tính độ dài hàng rào.",
+     "b) Tính diện tích phần đất trồng rau."
+    ],
+    "giai": [
+     [
+      "5.2a",
+      [
+       "Chu vi: (14 + 9) . 2 = 46 (m)",
+       "Hàng rào: 46 − 2 = 44 (m)"
+      ],
+      "0,5"
+     ],
+     [
+      "5.2b",
+      [
+       "Diện tích cả mảnh: 14 . 9 = 126 (m²)",
+       "Diện tích bồn hoa: 4 . 4 = 16 (m²)",
+       "Diện tích phần đất trồng rau: 126 − 16 = 110 (m²)"
+      ],
+      "0,75"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 6",
+    "phan": "Tự luận",
+    "diem": "0,5",
+    "de": [
+     "Một rô-bốt xuất phát từ vạch 0 trên đường ray thẳng: lần 1 sang phải 1 m, lần 2 sang trái 2 m, lần 3 sang phải 3 m, lần 4 sang trái 4 m, cứ như vậy. Sau lần đi thứ 75, rô-bốt cách vạch 0 bao nhiêu mét, ở bên nào?"
+    ],
+    "h": [
+     "truc",
+     [
+      0
+     ]
+    ],
+    "giai": [
+     [
+      "6",
+      [
+       "Sang phải là số dương, sang trái là số âm.",
+       "(1 − 2) + (3 − 4) + … + (73 − 74) + 75",
+       "= (−1) . 37 + 75 = 38. Rô-bốt cách vạch 0 là 38 m, ở bên phải."
+      ],
+      "0,5"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "ten": "Đề ôn B",
+  "cau": [
+   {
+    "nhan": "Câu 1",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Cho tập hợp A = {x ∈ ℕ | 3 &lt; x &lt; 8}. Cách viết nào đúng?"
+    ],
+    "dung": "A = {4; 5; 6; 7}",
+    "sai": [
+     "A = {3; 4; 5; 6; 7}",
+     "A = {4; 5; 6; 7; 8}",
+     "A = {3; 4; 5; 6; 7; 8}"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "Không lấy 3 và 8."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "tap",
+     []
+    ]
+   },
+   {
+    "nhan": "Câu 2",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Trong các số sau, số nào là số nguyên tố?"
+    ],
+    "dung": "37",
+    "sai": [
+     "51",
+     "49",
+     "57"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "51 = 3 . 17; 49 = 7 . 7; 57 = 3 . 19."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "sang"
+    ]
+   },
+   {
+    "nhan": "Câu 3",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Chữ cái in hoa nào sau đây có tâm đối xứng?"
+    ],
+    "dung": "S",
+    "sai": [
+     "U",
+     "V",
+     "K"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "Quay chữ S nửa vòng vẫn được chữ S."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "quay"
+    ]
+   },
+   {
+    "nhan": "Câu 4",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Hình ảnh nào sau đây thể hiện tính đối xứng trong kiến trúc?"
+    ],
+    "dung": "Cổng tam quan cân đối nhìn từ chính diện",
+    "sai": [
+     "Bức tường bị nứt",
+     "Đống gạch vỡ",
+     "Mảng vữa bong tróc"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "Hai nửa cổng đối xứng nhau qua một trục thẳng đứng."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "guong"
+    ]
+   },
+   {
+    "nhan": "Câu 5",
+    "phan": "Trắc nghiệm đúng sai",
+    "diem": "1,0",
+    "de": [
+     "Ở một vùng núi, nhiệt độ buổi sáng là 3 °C dưới 0 °C, đến trưa là 4 °C."
+    ],
+    "y": [
+     [
+      "Nhiệt độ buổi sáng được viết là −3 °C.",
+      true
+     ],
+     [
+      "Số đối của số 4 là −4.",
+      true
+     ],
+     [
+      "Nhiệt độ buổi sáng cao hơn nhiệt độ buổi trưa.",
+      false
+     ],
+     [
+      "Từ 4 °C, nếu giảm 9 °C thì nhiệt độ là −13 °C.",
+      false
+     ]
+    ],
+    "h": [
+     "nhietke"
+    ],
+    "giai": [
+     [
+      "a)",
+      [
+       "Dưới 0 °C dùng số âm."
+      ],
+      "Đúng"
+     ],
+     [
+      "b)",
+      [
+       "4 và −4 là hai số đối nhau."
+      ],
+      "Đúng"
+     ],
+     [
+      "c)",
+      [
+       "−3 < 4."
+      ],
+      "Sai"
+     ],
+     [
+      "d)",
+      [
+       "4 − 9 = −5 (°C)."
+      ],
+      "Sai"
+     ]
+    ],
+    "ghi": "Đúng 1 ý: 0,1 điểm · 2 ý: 0,25 · 3 ý: 0,5 · cả 4 ý: 1,0 điểm."
+   },
+   {
+    "nhan": "Câu 6",
+    "phan": "Trả lời ngắn",
+    "diem": "0,5",
+    "de": [
+     "Tìm số nguyên lớn nhất là ước của −18."
+    ],
+    "kq": "18",
+    "giai": [
+     [
+      "",
+      [
+       "Các ước của −18 gồm cả số dương; lớn nhất là 18."
+      ],
+      "0,5"
+     ]
+    ],
+    "h": [
+     "truc",
+     [
+      0
+     ]
+    ]
+   },
+   {
+    "nhan": "Câu 7",
+    "phan": "Trả lời ngắn",
+    "diem": "0,5",
+    "de": [
+     "Cho hình chữ nhật ABCD có đường chéo AC = 9 cm. Tính tổng độ dài hai đường chéo (đơn vị: cm)."
+    ],
+    "kq": "18",
+    "giai": [
+     [
+      "",
+      [
+       "Hai đường chéo bằng nhau: 9 . 2 = 18."
+      ],
+      "0,5"
+     ]
+    ],
+    "h": [
+     "cn",
+     "",
+     ""
+    ]
+   },
+   {
+    "nhan": "Bài 1",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "truc",
+     [
+      -6,
+      11,
+      -18,
+      0,
+      2,
+      -3
+     ]
+    ],
+    "de": [
+     "Cho các số: −6; 11; −18; 0; 2; −3.",
+     "a) Số nào là số nguyên âm? Số nào là số nguyên dương?",
+     "b) Sắp xếp các số trên theo thứ tự tăng dần."
+    ],
+    "giai": [
+     [
+      "1a",
+      [
+       "Số nguyên âm: −6; −18; −3.",
+       "Số nguyên dương: 11; 2."
+      ],
+      "0,5"
+     ],
+     [
+      "1b",
+      [
+       "Tăng dần: −18; −6; −3; 0; 2; 11.",
+       "(Đúng thứ tự ba số âm được 0,25 điểm.)"
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 2",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "thutu"
+    ],
+    "de": [
+     "Thực hiện phép tính:",
+     "a) (−64) + 28 − (−16)",
+     "b) (−53) . 81 + (−53) . 19"
+    ],
+    "giai": [
+     [
+      "2a",
+      [
+       "= (−64) + 28 + 16",
+       "= −20"
+      ],
+      "0,5"
+     ],
+     [
+      "2b",
+      [
+       "= (−53) . (81 + 19)",
+       "= (−53) . 100 = −5 300"
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 3",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "can",
+     "6x + 11",
+     "−37"
+    ],
+    "de": [
+     "Tìm x, biết:",
+     "a) x ∈ B(11) và 40 &lt; x &lt; 80",
+     "b) 6 . x + 11 = −37 (x ∈ ℤ)"
+    ],
+    "giai": [
+     [
+      "3a",
+      [
+       "B(11) = {0; 11; 22; 33; 44; 55; 66; 77; 88; …}",
+       "Vì 40 &lt; x &lt; 80 nên x ∈ {44; 55; 66; 77}"
+      ],
+      "0,5"
+     ],
+     [
+      "3b",
+      [
+       "6 . x = −37 − 11 = −48",
+       "x = (−48) : 6 = −8"
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 4",
+    "phan": "Tự luận",
+    "diem": "1,25",
+    "de": [
+     "Một tủ sách có khoảng từ 200 đến 300 quyển. Xếp thành từng bó 10 quyển, 16 quyển hoặc 20 quyển đều vừa đủ. Tính số sách."
+    ],
+    "h": [
+     "bo",
+     "10",
+     "16",
+     "20"
+    ],
+    "giai": [
+     [
+      "4",
+      [
+       "Gọi số sách là x (x ∈ ℕ*, 200 ≤ x ≤ 300).",
+       "Vì xếp theo 10, 16, 20 đều vừa đủ nên x ∈ BC(10, 16, 20).",
+       "10 = 2 . 5; 16 = 2<sup>4</sup>; 20 = 2<sup>2</sup> . 5",
+       "BCNN(10, 16, 20) = 2<sup>4</sup> . 5 = 80",
+       "x ∈ B(80); vì 200 ≤ x ≤ 300 nên x = 240.",
+       "Vậy số sách là 240 quyển."
+      ],
+      "1,25"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 5.1",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "ve_hinh",
+     "vuong",
+     5,
+     5
+    ],
+    "de": [
+     "a) Vẽ hình vuông ABCD cạnh 5 cm.",
+     "b) Vẽ tất cả các trục đối xứng của hình vừa vẽ."
+    ],
+    "giai": [
+     [
+      "5.1a",
+      [
+       "Vẽ đúng hình vuông ABCD cạnh 5 cm."
+      ],
+      "0,5"
+     ],
+     [
+      "5.1b",
+      [
+       "4 trục: hai đường chéo và hai đường thẳng đi qua trung điểm hai cạnh đối diện (đúng 2 hoặc 3 trục được 0,25 điểm)."
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 5.2",
+    "phan": "Tự luận",
+    "diem": "1,25",
+    "h": [
+     "manh",
+     "18 m",
+     "11 m",
+     "bồn cây"
+    ],
+    "de": [
+     "Một sân chơi hình chữ nhật dài 18 m, rộng 11 m. Trong sân có bồn cây hình thoi hai đường chéo 8 m và 5 m, phần còn lại lát gạch.",
+     "a) Rào xung quanh và chừa lại một cửa ra vào rộng 4 m. Tính độ dài hàng rào.",
+     "b) Tính diện tích phần sân lát gạch."
+    ],
+    "giai": [
+     [
+      "5.2a",
+      [
+       "Chu vi: (18 + 11) . 2 = 58 (m)",
+       "Hàng rào: 58 − 4 = 54 (m)"
+      ],
+      "0,5"
+     ],
+     [
+      "5.2b",
+      [
+       "Diện tích cả mảnh: 18 . 11 = 198 (m²)",
+       "Diện tích bồn cây: (8 . 5) : 2 = 20 (m²)",
+       "Diện tích phần sân lát gạch: 198 − 20 = 178 (m²)"
+      ],
+      "0,75"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 6",
+    "phan": "Tự luận",
+    "diem": "0,5",
+    "de": [
+     "Bạn Bình bắt đầu với 0 điểm: lượt 1 bị trừ 2 điểm, lượt 2 được cộng 4 điểm, lượt 3 bị trừ 6 điểm, lượt 4 được cộng 8 điểm, cứ như vậy. Sau lượt thứ 75, Bình có bao nhiêu điểm?"
+    ],
+    "h": [
+     "truc",
+     [
+      0
+     ]
+    ],
+    "giai": [
+     [
+      "6",
+      [
+       "(−2 + 4) + (−6 + 8) + … + (−146 + 148) − 150",
+       "= 2 . 37 − 150 = −76. Vậy Bình có −76 điểm."
+      ],
+      "0,5"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "ten": "Đề ôn C",
+  "cau": [
+   {
+    "nhan": "Câu 1",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Tập hợp các chữ cái trong từ “SONG SONG” là"
+    ],
+    "dung": "{S; O; N; G}",
+    "sai": [
+     "{S; O; N; G; S; O; N; G}",
+     "{S; O; N}",
+     "{SONG}"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "Mỗi phần tử chỉ viết một lần."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "tap",
+     []
+    ]
+   },
+   {
+    "nhan": "Câu 2",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Số nào sau đây là bội của 15?"
+    ],
+    "dung": "45",
+    "sai": [
+     "5",
+     "3",
+     "55"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "45 = 15 . 3. Còn 3 và 5 là ước của 15."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "chia",
+     "15"
+    ]
+   },
+   {
+    "nhan": "Câu 3",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Hình nào sau đây có tâm đối xứng?"
+    ],
+    "dung": "Hình lục giác đều",
+    "sai": [
+     "Hình tam giác đều",
+     "Hình thang cân",
+     "Hình ngũ giác đều"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "Tâm đối xứng là giao điểm ba đường chéo chính."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "quay"
+    ]
+   },
+   {
+    "nhan": "Câu 4",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Hình ảnh nào sau đây trong tự nhiên thể hiện rõ tính đối xứng?"
+    ],
+    "dung": "Con chuồn chuồn đang dang cánh",
+    "sai": [
+     "Đám mây trên trời",
+     "Hòn đá ven đường",
+     "Vết bùn bắn trên tường"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "Hai nửa thân và cánh đối xứng nhau."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "guong"
+    ]
+   },
+   {
+    "nhan": "Câu 5",
+    "phan": "Trắc nghiệm đúng sai",
+    "diem": "1,0",
+    "de": [
+     "Một cửa hàng tháng Một lỗ 12 triệu đồng, tháng Hai lãi 20 triệu đồng."
+    ],
+    "y": [
+     [
+      "Tiền lỗ tháng Một được biểu diễn bởi số −12 (triệu đồng).",
+      true
+     ],
+     [
+      "Số đối của số 20 là 20.",
+      false
+     ],
+     [
+      "Số −12 nhỏ hơn số 0.",
+      true
+     ],
+     [
+      "Tính cả hai tháng, cửa hàng lãi 8 triệu đồng.",
+      true
+     ]
+    ],
+    "h": [
+     "truc",
+     [
+      -12,
+      20
+     ]
+    ],
+    "giai": [
+     [
+      "a)",
+      [
+       "Lỗ dùng số âm."
+      ],
+      "Đúng"
+     ],
+     [
+      "b)",
+      [
+       "Số đối của 20 là −20."
+      ],
+      "Sai"
+     ],
+     [
+      "c)",
+      [
+       "Mọi số nguyên âm đều nhỏ hơn 0."
+      ],
+      "Đúng"
+     ],
+     [
+      "d)",
+      [
+       "(−12) + 20 = 8."
+      ],
+      "Đúng"
+     ]
+    ],
+    "ghi": "Đúng 1 ý: 0,1 điểm · 2 ý: 0,25 · 3 ý: 0,5 · cả 4 ý: 1,0 điểm."
+   },
+   {
+    "nhan": "Câu 6",
+    "phan": "Trả lời ngắn",
+    "diem": "0,5",
+    "de": [
+     "Tính tổng tất cả các số nguyên là ước của 10."
+    ],
+    "kq": "0",
+    "giai": [
+     [
+      "",
+      [
+       "Các ước đi thành từng cặp số đối nhau nên tổng bằng 0."
+      ],
+      "0,5"
+     ]
+    ],
+    "h": [
+     "truc",
+     [
+      0
+     ]
+    ]
+   },
+   {
+    "nhan": "Câu 7",
+    "phan": "Trả lời ngắn",
+    "diem": "0,5",
+    "de": [
+     "Cho hình vuông ABCD có đường chéo BD = 11 cm. Tính tổng độ dài hai đường chéo (đơn vị: cm)."
+    ],
+    "kq": "22",
+    "giai": [
+     [
+      "",
+      [
+       "Hai đường chéo bằng nhau: 11 . 2 = 22."
+      ],
+      "0,5"
+     ]
+    ],
+    "h": [
+     "da",
+     4
+    ]
+   },
+   {
+    "nhan": "Bài 1",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "truc",
+     [
+      9,
+      -2,
+      -17,
+      0,
+      14,
+      -8
+     ]
+    ],
+    "de": [
+     "Cho các số: 9; −2; −17; 0; 14; −8.",
+     "a) Số nào là số nguyên âm? Số nào là số nguyên dương?",
+     "b) Sắp xếp các số trên theo thứ tự tăng dần."
+    ],
+    "giai": [
+     [
+      "1a",
+      [
+       "Số nguyên âm: −2; −17; −8.",
+       "Số nguyên dương: 9; 14."
+      ],
+      "0,5"
+     ],
+     [
+      "1b",
+      [
+       "Tăng dần: −17; −8; −2; 0; 9; 14.",
+       "(Đúng thứ tự ba số âm được 0,25 điểm.)"
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 2",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "thutu"
+    ],
+    "de": [
+     "Thực hiện phép tính:",
+     "a) (−81) + 46 − (−21)",
+     "b) (−62) . 45 + (−62) . 55"
+    ],
+    "giai": [
+     [
+      "2a",
+      [
+       "= (−81) + 46 + 21",
+       "= −14"
+      ],
+      "0,5"
+     ],
+     [
+      "2b",
+      [
+       "= (−62) . (45 + 55)",
+       "= (−62) . 100 = −6 200"
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 3",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "can",
+     "7x − 5",
+     "−54"
+    ],
+    "de": [
+     "Tìm x, biết:",
+     "a) x ∈ B(13) và 20 &lt; x &lt; 70",
+     "b) 7 . x − 5 = −54 (x ∈ ℤ)"
+    ],
+    "giai": [
+     [
+      "3a",
+      [
+       "B(13) = {0; 13; 26; 39; 52; 65; 78; …}",
+       "Vì 20 &lt; x &lt; 70 nên x ∈ {26; 39; 52; 65}"
+      ],
+      "0,5"
+     ],
+     [
+      "3b",
+      [
+       "7 . x = −54 + 5 = −49",
+       "x = (−49) : 7 = −7"
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 4",
+    "phan": "Tự luận",
+    "diem": "1,25",
+    "de": [
+     "Số học sinh tham gia đồng diễn trong khoảng từ 300 đến 400 em. Xếp hàng 8, hàng 10 hoặc hàng 12 đều vừa đủ. Tính số học sinh."
+    ],
+    "h": [
+     "bo",
+     "8",
+     "10",
+     "12"
+    ],
+    "giai": [
+     [
+      "4",
+      [
+       "Gọi số học sinh là x (x ∈ ℕ*, 300 ≤ x ≤ 400).",
+       "Vì xếp theo 8, 10, 12 đều vừa đủ nên x ∈ BC(8, 10, 12).",
+       "8 = 2<sup>3</sup>; 10 = 2 . 5; 12 = 2<sup>2</sup> . 3",
+       "BCNN(8, 10, 12) = 2<sup>3</sup> . 3 . 5 = 120",
+       "x ∈ B(120); vì 300 ≤ x ≤ 400 nên x = 360.",
+       "Vậy số học sinh là 360 học sinh."
+      ],
+      "1,25"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 5.1",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "ve_hinh",
+     "cn",
+     7,
+     4
+    ],
+    "de": [
+     "a) Vẽ hình chữ nhật ABCD có AB = 7 cm, AD = 4 cm.",
+     "b) Vẽ tất cả các trục đối xứng của hình vừa vẽ."
+    ],
+    "giai": [
+     [
+      "5.1a",
+      [
+       "Vẽ đúng hình chữ nhật ABCD có AB = 7 cm, AD = 4 cm."
+      ],
+      "0,5"
+     ],
+     [
+      "5.1b",
+      [
+       "2 trục đi qua trung điểm hai cạnh đối diện (mỗi trục 0,25 điểm). Đường chéo không phải trục đối xứng."
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 5.2",
+    "phan": "Tự luận",
+    "diem": "1,25",
+    "h": [
+     "manh",
+     "16 m",
+     "10 m",
+     "bồn hoa"
+    ],
+    "de": [
+     "Một khu đất hình chữ nhật dài 16 m, rộng 10 m. Trên đó có bồn hoa hình bình hành cạnh đáy 6 m, chiều cao 3 m, phần còn lại trồng cỏ.",
+     "a) Rào xung quanh và chừa lại một cửa ra vào rộng 3 m. Tính độ dài hàng rào.",
+     "b) Tính diện tích phần đất trồng cỏ."
+    ],
+    "giai": [
+     [
+      "5.2a",
+      [
+       "Chu vi: (16 + 10) . 2 = 52 (m)",
+       "Hàng rào: 52 − 3 = 49 (m)"
+      ],
+      "0,5"
+     ],
+     [
+      "5.2b",
+      [
+       "Diện tích cả mảnh: 16 . 10 = 160 (m²)",
+       "Diện tích bồn hoa: 6 . 3 = 18 (m²)",
+       "Diện tích phần đất trồng cỏ: 160 − 18 = 142 (m²)"
+      ],
+      "0,75"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 6",
+    "phan": "Tự luận",
+    "diem": "0,5",
+    "de": [
+     "Một chú kiến xuất phát từ vạch 0 trên thước thẳng: lần 1 bò sang trái 1 cm, lần 2 sang phải 2 cm, lần 3 sang trái 3 cm, lần 4 sang phải 4 cm, cứ như vậy. Sau lần bò thứ 121, kiến cách vạch 0 bao nhiêu xăng-ti-mét, ở bên nào?"
+    ],
+    "h": [
+     "truc",
+     [
+      0
+     ]
+    ],
+    "giai": [
+     [
+      "6",
+      [
+       "Sang phải là số dương, sang trái là số âm.",
+       "(−1 + 2) + (−3 + 4) + … + (−119 + 120) − 121",
+       "= 1 . 60 − 121 = −61. Kiến cách vạch 0 là 61 cm, ở bên trái."
+      ],
+      "0,5"
+     ]
+    ]
+   }
+  ]
+ }
+]
