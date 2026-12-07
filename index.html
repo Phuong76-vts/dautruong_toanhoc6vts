@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đấu Trường Toán 6</title>
+<style>
+:root{--chu:#f8fafc;--mo:#b6c2e2;--vien:rgba(255,255,255,.16);--kinh:rgba(255,255,255,.08);--vang:#fbbf24;--dung:#16a34a;--sai:#fb7185}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;color:var(--chu);min-height:100vh;
+ background:radial-gradient(900px 600px at 10% 0,#4c1d95 0,transparent 60%),radial-gradient(900px 700px at 100% 100%,#0e7490 0,transparent 60%),#0f1330;background-attachment:fixed}
+#app{max-width:1560px;margin:0 auto;padding:1.4vh 24px 0}
+.da .de{padding-top:12px;padding-bottom:12px;font-size:clamp(22px,1.9vw,30px)}
+.da .hinh{min-height:0;height:27vh}.da .luoi:first-of-type .hinh svg{max-height:25vh}
+.da .pa{margin-top:10px;gap:10px}.da .o{padding-top:8px;padding-bottom:8px;font-size:clamp(20px,1.6vw,26px)}.da .o i{width:40px;height:40px}
+.da .giai{margin-top:10px;padding:10px 20px;font-size:clamp(18px,1.4vw,23px);line-height:1.4}
+header{display:flex;align-items:center;gap:14px;margin-bottom:1.6vh}
+h1{font-size:34px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#fde68a,#f472b6,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gian{flex:1}
+button{font:inherit;font-weight:700;color:var(--chu);cursor:pointer;border:1px solid var(--vien);background:var(--kinh);border-radius:14px;padding:10px 18px;min-height:48px;font-size:20px;transition:transform .12s,filter .12s}
+button:hover{transform:translateY(-2px);filter:brightness(1.15)}
+button:active{transform:translateY(1px)}
+.chinh{background:linear-gradient(135deg,#f59e0b,#ec4899);border:0;box-shadow:0 8px 24px rgba(236,72,153,.35)}
+.kinh{background:var(--kinh);border:1px solid var(--vien);border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.moi .man{animation:hien .3s}
+@keyframes hien{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chang{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.the{padding:18px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;border-top:8px solid var(--c)}
+.the svg{width:100%;max-width:260px;height:17vh;min-height:110px}
+.the b{font-size:26px}.the small{color:var(--mo);font-size:18px}
+.the.tk{justify-content:center}
+.to{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px;align-items:center;padding:16px 20px;font-size:21px}
+.luoi{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:18px}
+.de{padding:2.4vh 28px;font-size:clamp(24px,2.3vw,36px);font-weight:700;line-height:1.35;border-left:10px solid var(--c)}
+.hinh{padding:12px;display:flex;align-items:center;justify-content:center;min-height:240px}
+.hinh svg{width:100%;height:100%;max-height:34vh}
+.pa{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.o{display:flex;gap:16px;align-items:center;padding:1.8vh 20px;border-radius:18px;font-size:clamp(22px,2vw,32px);font-weight:700;background:var(--kinh);border:3px solid var(--vien)}
+.o i{font-style:normal;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--n);color:#0f1330}
+.o.dung{background:var(--dung);border-color:#86efac}
+.moi .o.dung{animation:lat .8s,nay .5s .8s 3}
+.o.mo{opacity:.35}
+@keyframes nay{50%{transform:scale(1.04)}}
+.thanh{display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.muc{padding:6px 16px;border-radius:30px;background:var(--c);color:#0f1330;font-weight:800;font-size:20px}
+.cham{width:18px;height:18px;border-radius:50%;background:var(--vien)}
+.cham.nay{background:var(--vang);box-shadow:0 0 12px var(--vang)}.cham.qua{background:#67e8f9}
+.gio{font-size:40px;font-weight:900;min-width:96px;text-align:center;border-radius:16px;background:var(--kinh);padding:0 12px}
+.gio.gap{color:var(--sai);animation:nay 1s infinite}
+.cuoi{display:flex;gap:14px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.giai{margin-top:16px;padding:16px 24px;font-size:clamp(20px,1.7vw,27px);line-height:1.5}
+.giai ol{padding-left:28px}
+.nham{margin-top:10px;padding:10px 16px;border-radius:14px;background:rgba(251,113,133,.2);border:2px solid var(--sai)}
+.diem{padding:12px 18px;font-size:22px}
+.hang{display:grid;grid-template-columns:90px 1fr 80px;gap:10px;align-items:center;margin:6px 0}
+.cot{height:22px;border-radius:12px;background:var(--vien);overflow:hidden}
+.cot span{display:block;height:100%;border-radius:12px;transition:width .6s}
+.chon{display:flex;gap:10px;flex-wrap:wrap}
+.chon button.bat{background:var(--dung);border-color:#86efac}
+.bang{width:100%;border-collapse:collapse;font-size:24px}
+.bang td,.bang th{padding:12px;border-bottom:1px solid var(--vien);text-align:left}
+.nhap{padding:8px;text-align:center;color:var(--mo);font-size:15px}
+.thu{background:var(--vang);color:#0f1330;font-weight:800;padding:4px 14px;border-radius:20px}
+.de p{margin-bottom:6px}.de.dai{font-size:clamp(20px,1.7vw,28px)}
+.so{min-height:40px;padding:4px 12px;font-size:17px}.so.bat{background:var(--vang);color:#0f1330}
+.nhan{padding:2px 12px;border-radius:20px;background:var(--vang);color:#0f1330;font-weight:800;white-space:nowrap;height:fit-content}
+.nhan.d{background:#86efac}.nhan.s{background:#fda4af}
+.dong{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:6px 0;border-bottom:1px solid var(--vien)}
+.da .dong{padding:2px 0}
+#phao{position:fixed;inset:0;pointer-events:none;z-index:30}
+.tu{display:inline-block}
+.moi .tu{animation:roi .35s both;animation-delay:calc(var(--k)*55ms)}
+.moi .man:not(.da) .pa .o{animation:bay .45s both}
+.moi .man:not(.da) .pa .o:nth-child(2){animation-delay:.12s}.moi .man:not(.da) .pa .o:nth-child(3){animation-delay:.24s}.moi .man:not(.da) .pa .o:nth-child(4){animation-delay:.36s}
+.moi .hinh svg>*{animation:moc .5s both}
+.moi .hinh svg>*:nth-child(3n+2){animation-delay:.2s}.moi .hinh svg>*:nth-child(3n){animation-delay:.4s}
+.moi .giai li,.moi .dong,.moi .de p{animation:roi .4s both}
+.moi li:nth-child(2),.moi .dong:nth-child(2),.moi .de p:nth-child(2){animation-delay:.35s}.moi li:nth-child(3),.moi .dong:nth-child(3),.moi .de p:nth-child(3){animation-delay:.7s}
+.moi .the{animation:bay .5s both}.moi .the:nth-child(2){animation-delay:.08s}.moi .the:nth-child(3){animation-delay:.16s}.moi .the:nth-child(4){animation-delay:.24s}.moi .the:nth-child(5){animation-delay:.32s}.moi .the:nth-child(6){animation-delay:.4s}
+@keyframes roi{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes bay{from{opacity:0;transform:translateX(-60px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes lat{from{transform:perspective(700px) rotateX(-180deg)}to{transform:perspective(700px) rotateX(0)}}
+@keyframes moc{from{opacity:0}to{opacity:1}}
+h1{background-size:200% 100%;animation:chay_mau 4s linear infinite alternate}
+@keyframes chay_mau{from{background-position:0 0}to{background-position:100% 0}}
+.dua{margin-top:12px;padding:8px 18px}
+.lan{display:grid;grid-template-columns:70px 1fr 70px;gap:10px;align-items:center;height:36px;font-weight:800;font-size:19px}
+.duong{position:relative;height:6px;margin-right:46px;border-radius:6px;background:repeating-linear-gradient(90deg,#fff5 0 16px,transparent 16px 30px)}
+.duong::after{content:"🏁";position:absolute;right:-44px;top:-16px;font-size:26px}
+.xe{position:absolute;top:-22px;font-size:32px;transition:left 1.2s cubic-bezier(.3,1.4,.5,1)}
+.xe i{display:inline-block;font-style:normal;transform:scaleX(-1)}
+.x2{background:linear-gradient(135deg,#fde047,#f97316);color:#0f1330;border-radius:30px;padding:6px 16px;font-weight:900;font-size:20px;animation:nay 1s infinite}
+#man_che{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;background:rgba(10,12,35,.93);cursor:pointer}
+#man_che b{display:block;font-size:min(9vw,110px);color:var(--vang);animation:to_ra .5s both}
+#man_che span{font-size:min(4vw,44px);font-weight:800}
+@keyframes to_ra{from{transform:scale(.2) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.buc{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:10px 0}
+.bac{width:210px;border-radius:18px 18px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#0f1330;font-weight:900;font-size:28px}
+.moi .bac{animation:moc_len .8s both;transform-origin:bottom}
+@keyframes moc_len{from{transform:scaleY(0)}to{transform:none}}
+.chup *{animation:none!important;transition:none!important}
+@media(max-width:900px){header{flex-wrap:wrap}.bang{font-size:15px}.bang td,.bang th{padding:4px}.chang{grid-template-columns:1fr}.the,.hinh,.kinh{min-width:0}.luoi,.pa{grid-template-columns:1fr}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<canvas id="phao"></canvas>
+<div class="nhap">✅ BẢN NHÁP — thầy/cô duyệt trước khi dùng</div>
+<script>
+const DL={"chuong": [{"ten": "Số tự nhiên", "du": "Chương I · Bài 1–7", "mau": "#38bdf8", "cau": [{"m": 1, "q": "Tập hợp A các số tự nhiên nhỏ hơn 5 là:", "a": ["{0; 1; 2; 3; 4}", "{1; 2; 3; 4}", "{0; 1; 2; 3; 4; 5}", "{1; 2; 3; 4; 5}"], "g": ["Số tự nhiên bắt đầu từ 0.", "Nhỏ hơn 5 nên không lấy số 5.", "A = {0; 1; 2; 3; 4}"], "n": "Hay quên số 0, hoặc lấy cả số 5.", "h": ["tap", [0, 1, 2, 3, 4]]}, {"m": 1, "q": "Số La Mã XIV là số nào?", "a": ["14", "16", "15", "4"], "g": ["X = 10; IV = 4.", "XIV = 10 + 4 = 14"], "n": "IV là 4 (I đứng trước V), còn VI là 6.", "h": ["dongho"]}, {"m": 1, "q": "Chữ số 5 trong số 3 528 có giá trị là:", "a": ["500", "5", "50", "5 000"], "g": ["Chữ số 5 đứng ở hàng trăm.", "Giá trị: 5 × 100 = 500"], "n": "Phân biệt chữ số và giá trị của chữ số theo hàng.", "h": ["hang", "3528"]}, {"m": 2, "q": "Viết kết quả 3² · 3³ dưới dạng một luỹ thừa:", "a": ["3⁵", "3⁶", "9⁵", "9⁶"], "g": ["Cùng cơ số: giữ nguyên cơ số, cộng số mũ.", "3² · 3³ = 3²⁺³ = 3⁵"], "n": "Không nhân hai số mũ, không nhân hai cơ số.", "h": ["khoi", 2, 3]}, {"m": 2, "q": "Tính: 18 + 12 : 3 · 2", "a": ["26", "20", "10", "60"], "g": ["Nhân, chia trước, từ trái sang phải: 12 : 3 · 2 = 4 · 2 = 8.", "18 + 8 = 26"], "n": "Không cộng trước; không làm 3 · 2 trước phép chia.", "h": ["thutu"], "kt": "18+12//3*2"}, {"m": 2, "q": "Tìm x, biết: 2x + 15 = 41", "a": ["13", "28", "26", "23"], "g": ["2x = 41 − 15 = 26", "x = 26 : 2 = 13"], "n": "Chuyển 15 sang thì phải trừ; còn phải chia cho 2.", "h": ["can", "2x + 15", "41"], "kt": "(41-15)//2"}, {"m": 3, "q": "Mẹ đưa An 200 000 đồng. An mua 6 quyển vở giá 12 000 đồng một quyển và 4 chiếc bút giá 7 000 đồng một chiếc. An còn lại bao nhiêu tiền?", "a": ["100 000 đồng", "128 000 đồng", "172 000 đồng", "110 000 đồng"], "g": ["Tiền vở: 6 · 12 000 = 72 000 đồng.", "Tiền bút: 4 · 7 000 = 28 000 đồng.", "Còn: 200 000 − (72 000 + 28 000) = 100 000 đồng"], "n": "Phải trừ cả tiền vở và tiền bút.", "h": ["mua"], "kt": "200000-6*12000-4*7000"}, {"m": 3, "q": "Tính nhanh: 37 · 64 + 37 · 36", "a": ["3 700", "370", "7 400", "37 000"], "g": ["Đặt thừa số chung 37.", "37 · (64 + 36) = 37 · 100 = 3 700"], "n": "Nhận ra thừa số chung trước khi đặt tính.", "h": ["dientich2", "37", "64", "36"], "kt": "37*64+37*36"}, {"m": 3, "q": "Có 320 học sinh đi tham quan, mỗi xe chở được nhiều nhất 45 học sinh. Cần ít nhất bao nhiêu xe?", "a": ["8 xe", "7 xe", "9 xe", "6 xe"], "g": ["320 : 45 = 7 (dư 5).", "Còn 5 bạn cần thêm 1 xe.", "Cần 7 + 1 = 8 xe"], "n": "Có số dư thì phải thêm một xe.", "h": ["xe"], "kt": "-(-320//45)"}]}, {"ten": "Tính chia hết", "du": "Chương II · Bài 8–12", "mau": "#a78bfa", "cau": [{"m": 1, "q": "Số nào chia hết cho cả 2 và 5?", "a": ["130", "125", "132", "205"], "g": ["Chia hết cho cả 2 và 5 thì chữ số tận cùng là 0.", "Chọn 130"], "n": "125 và 205 chỉ chia hết cho 5; 132 chỉ chia hết cho 2.", "h": ["chia", "2", "5"]}, {"m": 1, "q": "Số nào là số nguyên tố?", "a": ["23", "21", "27", "39"], "g": ["Số nguyên tố lớn hơn 1, chỉ có hai ước là 1 và chính nó.", "21 = 3 · 7; 27 = 3 · 9; 39 = 3 · 13.", "Chỉ 23 là số nguyên tố"], "n": "Số lẻ chưa chắc là số nguyên tố.", "h": ["sang"]}, {"m": 1, "q": "Số nào chia hết cho 9?", "a": ["738", "713", "836", "916"], "g": ["Xét tổng các chữ số.", "7 + 3 + 8 = 18 chia hết cho 9.", "Vậy 738 chia hết cho 9"], "n": "Dấu hiệu chia hết cho 9 xét tổng chữ số, không xét chữ số tận cùng.", "h": ["chia", "9"]}, {"m": 2, "q": "Phân tích số 60 ra thừa số nguyên tố:", "a": ["2² · 3 · 5", "4 · 3 · 5", "2 · 3 · 10", "2² · 15"], "g": ["60 = 2 · 30 = 2 · 2 · 15 = 2 · 2 · 3 · 5", "60 = 2² · 3 · 5"], "n": "Mọi thừa số phải là số nguyên tố; 4, 10, 15 chưa phải.", "h": ["cay", "60"]}, {"m": 2, "q": "ƯCLN(24, 36) bằng:", "a": ["12", "6", "72", "4"], "g": ["24 = 2³ · 3; 36 = 2² · 3².", "Lấy thừa số chung với số mũ nhỏ nhất: 2² · 3 = 12"], "n": "ƯCLN lấy số mũ nhỏ nhất; đừng nhầm với BCNN.", "h": ["venn", "24", "36"], "kt": "__import__('math').gcd(24,36)"}, {"m": 2, "q": "BCNN(12, 18) bằng:", "a": ["36", "6", "216", "72"], "g": ["12 = 2² · 3; 18 = 2 · 3².", "Lấy thừa số chung và riêng với số mũ lớn nhất: 2² · 3² = 36"], "n": "216 = 12 · 18 là bội chung nhưng chưa phải bội nhỏ nhất.", "h": ["venn", "12", "18"], "kt": "__import__('math').lcm(12,18)"}, {"m": 3, "q": "Có 48 chiếc bút và 36 quyển vở, chia đều vào các phần quà. Chia được nhiều nhất bao nhiêu phần quà?", "a": ["12 phần", "6 phần", "144 phần", "4 phần"], "g": ["Số phần quà là ước chung của 48 và 36.", "Nhiều nhất nên là ƯCLN(48, 36) = 12"], "n": "“Chia đều, nhiều nhất” → tìm ƯCLN.", "h": ["qua"], "kt": "__import__('math').gcd(48,36)"}, {"m": 3, "q": "An cứ 8 ngày trực nhật một lần, Bình cứ 10 ngày một lần. Hôm nay hai bạn cùng trực. Sau ít nhất bao nhiêu ngày hai bạn lại cùng trực?", "a": ["40 ngày", "80 ngày", "18 ngày", "2 ngày"], "g": ["Số ngày là bội chung của 8 và 10.", "Ít nhất nên là BCNN(8, 10) = 40"], "n": "“Lại cùng, ít nhất” → tìm BCNN.", "h": ["lich"], "kt": "__import__('math').lcm(8,10)"}, {"m": 3, "q": "Số học sinh khối 6 trong khoảng từ 200 đến 300. Xếp hàng 6, hàng 8, hàng 10 đều vừa đủ. Khối 6 có bao nhiêu học sinh?", "a": ["240", "120", "280", "270"], "g": ["Số học sinh là bội chung của 6, 8, 10.", "BCNN(6, 8, 10) = 120; bội chung: 0; 120; 240; 360; …", "Trong khoảng 200 đến 300 là 240"], "n": "Tìm BCNN xong còn phải chọn bội đúng khoảng.", "h": ["hs"], "kt": "__import__('math').lcm(6,8,10)*2"}]}, {"ten": "Số nguyên", "du": "Chương III · Bài 13–17", "mau": "#fb7185", "cau": [{"m": 1, "q": "Nhiệt độ 5 độ dưới 0 °C được viết là:", "a": ["−5 °C", "5 °C", "0,5 °C", "−50 °C"], "g": ["Nhiệt độ dưới 0 °C dùng số nguyên âm.", "Viết là −5 °C"], "n": "“Dưới 0” thì có dấu “−”.", "h": ["nhietke"]}, {"m": 1, "q": "Số đối của −9 là:", "a": ["9", "−9", "0", "1/9"], "g": ["Hai số đối nhau cách đều điểm 0 trên trục số.", "Số đối của −9 là 9"], "n": "Số đối khác dấu, không phải nghịch đảo.", "h": ["truc", [-9]]}, {"m": 1, "q": "Số lớn nhất trong các số −12; −3; −7; −20 là:", "a": ["−3", "−20", "−12", "−7"], "g": ["Trên trục số, điểm càng bên phải thì số càng lớn.", "−20 < −12 < −7 < −3"], "n": "Với số âm, phần số càng lớn thì số càng nhỏ.", "h": ["truc", [-20, -12, -7, -3]]}, {"m": 2, "q": "Tính: (−15) + 8", "a": ["−7", "7", "−23", "23"], "g": ["Hai số khác dấu: lấy 15 − 8 = 7.", "Số có phần số lớn hơn mang dấu “−” nên kết quả là −7"], "n": "Khác dấu thì trừ phần số, không cộng.", "h": ["truc", [-15]], "kt": "-15+8"}, {"m": 2, "q": "Tính: 6 − (−9)", "a": ["15", "−15", "−3", "3"], "g": ["Trừ một số là cộng với số đối của nó.", "6 − (−9) = 6 + 9 = 15"], "n": "Hai dấu trừ liền nhau đổi thành cộng.", "h": ["truc", [6, -9]], "kt": "6-(-9)"}, {"m": 2, "q": "Tính: (−7) · (−8)", "a": ["56", "−56", "−15", "15"], "g": ["Tích hai số nguyên âm là số nguyên dương.", "(−7) · (−8) = 7 · 8 = 56"], "n": "Âm nhân âm ra dương.", "h": ["dau"], "kt": "(-7)*(-8)"}, {"m": 3, "q": "Bỏ dấu ngoặc rồi tính: 125 − (125 − 47)", "a": ["47", "−47", "297", "203"], "g": ["Trước ngoặc là dấu “−” thì đổi dấu mọi số hạng trong ngoặc.", "125 − 125 + 47 = 47"], "n": "Hay quên đổi dấu số hạng thứ hai trong ngoặc.", "h": ["ngoac"], "kt": "125-(125-47)"}, {"m": 3, "q": "Một tàu ngầm đang ở độ cao −20 m, rồi lặn sâu thêm 15 m. Độ cao mới của tàu là:", "a": ["−35 m", "−5 m", "35 m", "5 m"], "g": ["Lặn sâu thêm là độ cao giảm 15 m.", "−20 − 15 = −35 (m)"], "n": "Lặn xuống thì trừ, không cộng.", "h": ["tau"], "kt": "-20-15"}, {"m": 3, "q": "Tất cả các ước (nguyên) của 6 là:", "a": ["±1; ±2; ±3; ±6", "1; 2; 3; 6", "±2; ±3", "0; ±6; ±12"], "g": ["Các ước tự nhiên của 6: 1; 2; 3; 6.", "Thêm các số đối: −1; −2; −3; −6."], "n": "Trong tập số nguyên, ước có cả số âm.", "h": ["khoi", 2, 3]}]}, {"ten": "Hình phẳng", "du": "Chương IV · Bài 18–20", "mau": "#34d399", "cau": [{"m": 1, "q": "Mỗi góc của tam giác đều bằng:", "a": ["60°", "90°", "45°", "120°"], "g": ["Tam giác đều có ba cạnh bằng nhau và ba góc bằng nhau.", "Mỗi góc bằng 60°"], "n": "Đừng nhầm với góc vuông của hình vuông.", "h": ["da", 3]}, {"m": 1, "q": "Lục giác đều có mấy đường chéo chính?", "a": ["3", "6", "9", "2"], "g": ["Đường chéo chính nối hai đỉnh đối diện.", "Có 3 đường chéo chính, bằng nhau"], "n": "6 là số cạnh, không phải số đường chéo chính.", "h": ["da", 6]}, {"m": 1, "q": "Hình nào dưới đây luôn có hai đường chéo vuông góc với nhau?", "a": ["Hình thoi", "Hình chữ nhật", "Hình bình hành", "Hình thang cân"], "g": ["Hình thoi có hai đường chéo vuông góc với nhau."], "n": "Hình chữ nhật có hai đường chéo bằng nhau, chưa chắc vuông góc.", "h": ["bon"]}, {"m": 2, "q": "Hình chữ nhật dài 12 m, rộng 7 m có chu vi là:", "a": ["38 m", "84 m", "19 m", "26 m"], "g": ["Chu vi = (dài + rộng) · 2", "(12 + 7) · 2 = 38 (m)"], "n": "84 là diện tích (m²); 19 mới là nửa chu vi.", "h": ["cn", "12 m", "7 m"], "kt": "(12+7)*2"}, {"m": 2, "q": "Hình thoi có hai đường chéo dài 8 cm và 10 cm. Diện tích của nó là:", "a": ["40 cm²", "80 cm²", "18 cm²", "36 cm²"], "g": ["Diện tích = tích hai đường chéo chia 2.", "8 · 10 : 2 = 40 (cm²)"], "n": "Hay quên chia 2.", "h": ["thoi", "8 cm", "10 cm"], "kt": "8*10//2"}, {"m": 2, "q": "Hình thang có hai đáy 7 cm và 11 cm, chiều cao 6 cm. Diện tích của nó là:", "a": ["54 cm²", "108 cm²", "77 cm²", "24 cm²"], "g": ["Diện tích = (đáy lớn + đáy bé) · chiều cao : 2", "(11 + 7) · 6 : 2 = 54 (cm²)"], "n": "Hay quên chia 2.", "h": ["thang", "7 cm", "11 cm", "6 cm"], "kt": "(7+11)*6//2"}, {"m": 3, "q": "Lát nền một sân hình vuông cạnh 6 m bằng gạch hình vuông cạnh 40 cm. Cần bao nhiêu viên gạch? (không tính mạch vữa)", "a": ["225 viên", "15 viên", "90 viên", "150 viên"], "g": ["Đổi 6 m = 600 cm.", "Mỗi cạnh sân xếp được 600 : 40 = 15 viên.", "Cả sân: 15 · 15 = 225 viên"], "n": "Phải đổi cùng đơn vị; 15 mới là số viên trên một cạnh.", "h": ["gach"], "kt": "(600//40)**2"}, {"m": 3, "q": "Khu vườn hình chữ nhật 20 m × 12 m có một bồn hoa hình vuông cạnh 4 m. Phần đất còn lại trồng rau rộng bao nhiêu?", "a": ["224 m²", "240 m²", "236 m²", "48 m²"], "g": ["Diện tích vườn: 20 · 12 = 240 (m²).", "Bồn hoa: 4 · 4 = 16 (m²).", "Trồng rau: 240 − 16 = 224 (m²)"], "n": "Trừ diện tích bồn hoa (16 m²), không trừ cạnh hay chu vi.", "h": ["vuon"], "kt": "20*12-4*4"}, {"m": 3, "q": "Thửa ruộng hình bình hành có một cạnh 15 m, chiều cao ứng với cạnh đó là 8 m. Mỗi mét vuông thu được 3 kg rau. Cả thửa thu được:", "a": ["360 kg", "120 kg", "180 kg", "138 kg"], "g": ["Diện tích: 15 · 8 = 120 (m²).", "Khối lượng rau: 120 · 3 = 360 (kg)"], "n": "Diện tích hình bình hành không chia 2.", "h": ["binhhanh", "15 m", "8 m"], "kt": "15*8*3"}]}, {"ten": "Đối xứng", "du": "Chương V · Bài 21–22", "mau": "#fbbf24", "cau": [{"m": 1, "q": "Hình vuông có mấy trục đối xứng?", "a": ["4", "2", "1", "8"], "g": ["Hai đường chéo.", "Hai đường thẳng đi qua trung điểm các cạnh đối diện.", "Tất cả 4 trục"], "n": "Hay quên hai đường chéo.", "h": ["truc_dx", 4]}, {"m": 1, "q": "Tâm đối xứng của hình tròn là:", "a": ["Tâm của hình tròn", "Một điểm trên đường tròn", "Trung điểm một bán kính", "Hình tròn không có tâm đối xứng"], "g": ["Quay hình tròn nửa vòng quanh tâm, hình trùng với chính nó."], "n": "Phân biệt tâm đối xứng (điểm) với trục đối xứng (đường thẳng).", "h": ["tron"]}, {"m": 1, "q": "Chữ cái in hoa nào có trục đối xứng?", "a": ["A", "F", "G", "R"], "g": ["Gấp chữ A theo đường thẳng đứng ở giữa, hai nửa trùng khít."], "n": "Thử tưởng tượng gấp đôi chữ cái.", "h": ["guong"]}, {"m": 2, "q": "Tam giác đều có mấy trục đối xứng?", "a": ["3", "1", "6", "0"], "g": ["Mỗi trục đi qua một đỉnh và trung điểm cạnh đối diện.", "Có 3 đỉnh nên có 3 trục"], "n": "Không chỉ có trục thẳng đứng.", "h": ["truc_dx", 3]}, {"m": 2, "q": "Hình nào có tâm đối xứng nhưng nói chung không có trục đối xứng?", "a": ["Hình bình hành", "Hình thang cân", "Tam giác đều", "Hình thoi"], "g": ["Hình bình hành có tâm đối xứng là giao điểm hai đường chéo.", "Gấp theo đường nào hai nửa cũng không trùng khít (trường hợp thông thường)."], "n": "Đường chéo hình bình hành không phải trục đối xứng.", "h": ["bon"]}, {"m": 2, "q": "Chữ cái in hoa nào có tâm đối xứng?", "a": ["N", "A", "E", "T"], "g": ["Quay chữ N nửa vòng, chữ vẫn là N."], "n": "A, E, T chỉ có trục đối xứng.", "h": ["quay"]}, {"m": 3, "q": "Phát biểu nào đúng về lục giác đều?", "a": ["Có 6 trục đối xứng và có tâm đối xứng", "Có 3 trục đối xứng và có tâm đối xứng", "Có 6 trục đối xứng, không có tâm đối xứng", "Có 3 trục đối xứng, không có tâm đối xứng"], "g": ["3 trục đi qua hai đỉnh đối diện.", "3 trục đi qua trung điểm hai cạnh đối diện.", "Tâm đối xứng là giao điểm các đường chéo chính"], "n": "Hay chỉ đếm các trục đi qua đỉnh.", "h": ["truc_dx", 6]}, {"m": 3, "q": "Hình thang cân (không phải hình chữ nhật) có:", "a": ["1 trục đối xứng, không có tâm đối xứng", "2 trục đối xứng, không có tâm đối xứng", "1 trục đối xứng và 1 tâm đối xứng", "Không có trục, có 1 tâm đối xứng"], "g": ["Trục đi qua trung điểm hai đáy.", "Quay nửa vòng, đáy lớn và đáy bé đổi chỗ nên không trùng khít."], "n": "Có trục đối xứng chưa chắc có tâm đối xứng.", "h": ["thangcan"]}, {"m": 3, "q": "Chữ cái nào vừa có trục đối xứng, vừa có tâm đối xứng?", "a": ["H", "S", "M", "K"], "g": ["H có trục ngang, trục dọc và có tâm đối xứng.", "S chỉ có tâm; M và K chỉ có trục."], "n": "Kiểm tra cả hai: gấp đôi và quay nửa vòng.", "h": ["haitinh"]}]}]};
+const DE=[
+ {
+  "ten": "Đề ôn A",
+  "cau": [
+   {
+    "nhan": "Câu 1",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Tập hợp B = {x ∈ ℕ* | x ≤ 5} được viết là"
+    ],
+    "dung": "{1; 2; 3; 4; 5}",
+    "sai": [
+     "{0; 1; 2; 3; 4; 5}",
+     "{1; 2; 3; 4}",
+     "{0; 1; 2; 3; 4}"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "ℕ* không có số 0; x ≤ 5 nên lấy cả 5."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "tap",
+     []
+    ]
+   },
+   {
+    "nhan": "Câu 2",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Số nào sau đây là ước của 42?"
+    ],
+    "dung": "14",
+    "sai": [
+     "84",
+     "8",
+     "9"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "42 : 14 = 3. Số 84 là bội của 42."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "chia",
+     "42"
+    ]
+   },
+   {
+    "nhan": "Câu 3",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Hình nào sau đây có tâm đối xứng?"
+    ],
+    "dung": "Hình thoi",
+    "sai": [
+     "Hình tam giác đều",
+     "Hình thang cân",
+     "Hình ngũ giác đều"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "Tâm đối xứng của hình thoi là giao điểm hai đường chéo."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "quay"
+    ]
+   },
+   {
+    "nhan": "Câu 4",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Hình ảnh nào sau đây trong tự nhiên thể hiện rõ tính đối xứng?"
+    ],
+    "dung": "Bông tuyết",
+    "sai": [
+     "Vũng nước đổ trên sàn",
+     "Mảnh giấy xé dở",
+     "Đống cát"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "Bông tuyết có trục đối xứng và tâm đối xứng."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "guong"
+    ]
+   },
+   {
+    "nhan": "Câu 5",
+    "phan": "Trắc nghiệm đúng sai",
+    "diem": "1,0",
+    "de": [
+     "Quy ước tầng trệt của một toà nhà là tầng 0. Bác An gửi xe ở tầng hầm thứ hai và làm việc ở tầng 7."
+    ],
+    "y": [
+     [
+      "Tầng hầm thứ hai được biểu diễn bởi số nguyên −2.",
+      true
+     ],
+     [
+      "Số đối của số −2 là −2.",
+      false
+     ],
+     [
+      "Trên trục số nằm ngang, điểm −2 nằm bên trái điểm 7.",
+      true
+     ],
+     [
+      "Từ tầng 7 đi xuống 9 tầng thì đến tầng −2.",
+      true
+     ]
+    ],
+    "h": [
+     "truc",
+     [
+      -2,
+      7
+     ]
+    ],
+    "giai": [
+     [
+      "a)",
+      [
+       "Tầng dưới tầng 0 dùng số âm."
+      ],
+      "Đúng"
+     ],
+     [
+      "b)",
+      [
+       "Số đối của −2 là 2."
+      ],
+      "Sai"
+     ],
+     [
+      "c)",
+      [
+       "Vì −2 < 7."
+      ],
+      "Đúng"
+     ],
+     [
+      "d)",
+      [
+       "7 − 9 = −2."
+      ],
+      "Đúng"
+     ]
+    ],
+    "ghi": "Đúng 1 ý: 0,1 điểm · 2 ý: 0,25 · 3 ý: 0,5 · cả 4 ý: 1,0 điểm."
+   },
+   {
+    "nhan": "Câu 6",
+    "phan": "Trả lời ngắn",
+    "diem": "0,5",
+    "de": [
+     "Tìm số nguyên âm lớn nhất là bội của 13."
+    ],
+    "kq": "−13",
+    "giai": [
+     [
+      "",
+      [
+       "Bội nguyên âm của 13: −13; −26; … Lớn nhất là −13."
+      ],
+      "0,5"
+     ]
+    ],
+    "h": [
+     "truc",
+     [
+      0
+     ]
+    ]
+   },
+   {
+    "nhan": "Câu 7",
+    "phan": "Trả lời ngắn",
+    "diem": "0,5",
+    "de": [
+     "Cho lục giác đều ABCDEF có đường chéo chính BE = 7 cm. Tính tổng độ dài ba đường chéo chính (đơn vị: cm)."
+    ],
+    "kq": "21",
+    "giai": [
+     [
+      "",
+      [
+       "Ba đường chéo chính bằng nhau: 7 . 3 = 21."
+      ],
+      "0,5"
+     ]
+    ],
+    "h": [
+     "da",
+     6
+    ]
+   },
+   {
+    "nhan": "Bài 1",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "truc",
+     [
+      8,
+      -13,
+      0,
+      -4,
+      6,
+      -20
+     ]
+    ],
+    "de": [
+     "Cho các số: 8; −13; 0; −4; 6; −20.",
+     "a) Số nào là số nguyên âm? Số nào là số nguyên dương?",
+     "b) Sắp xếp các số trên theo thứ tự tăng dần."
+    ],
+    "giai": [
+     [
+      "1a",
+      [
+       "Số nguyên âm: −13; −4; −20.",
+       "Số nguyên dương: 8; 6."
+      ],
+      "0,5"
+     ],
+     [
+      "1b",
+      [
+       "Tăng dần: −20; −13; −4; 0; 6; 8.",
+       "(Đúng thứ tự ba số âm được 0,25 điểm.)"
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 2",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "thutu"
+    ],
+    "de": [
+     "Thực hiện phép tính:",
+     "a) (−52) + 19 − (−12)",
+     "b) (−36) . 73 + (−36) . 27"
+    ],
+    "giai": [
+     [
+      "2a",
+      [
+       "= (−52) + 19 + 12",
+       "= −21"
+      ],
+      "0,5"
+     ],
+     [
+      "2b",
+      [
+       "= (−36) . (73 + 27)",
+       "= (−36) . 100 = −3 600"
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 3",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "can",
+     "5x − 8",
+     "−43"
+    ],
+    "de": [
+     "Tìm x, biết:",
+     "a) x ∈ B(7) và 30 &lt; x &lt; 65",
+     "b) 5 . x − 8 = −43 (x ∈ ℤ)"
+    ],
+    "giai": [
+     [
+      "3a",
+      [
+       "B(7) = {0; 7; 14; 21; 28; 35; 42; 49; 56; 63; 70; …}",
+       "Vì 30 &lt; x &lt; 65 nên x ∈ {35; 42; 49; 56; 63}"
+      ],
+      "0,5"
+     ],
+     [
+      "3b",
+      [
+       "5 . x = −43 + 8 = −35",
+       "x = (−35) : 5 = −7"
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 4",
+    "phan": "Tự luận",
+    "diem": "1,25",
+    "de": [
+     "Số cây một trường chuẩn bị trồng trong khoảng từ 150 đến 200 cây. Xếp thành từng bó 9 cây, 12 cây hoặc 15 cây đều vừa đủ. Tính số cây."
+    ],
+    "h": [
+     "bo",
+     "9",
+     "12",
+     "15"
+    ],
+    "giai": [
+     [
+      "4",
+      [
+       "Gọi số cây là x (x ∈ ℕ*, 150 ≤ x ≤ 200).",
+       "Vì xếp theo 9, 12, 15 đều vừa đủ nên x ∈ BC(9, 12, 15).",
+       "9 = 3<sup>2</sup>; 12 = 2<sup>2</sup> . 3; 15 = 3 . 5",
+       "BCNN(9, 12, 15) = 2<sup>2</sup> . 3<sup>2</sup> . 5 = 180",
+       "x ∈ B(180); vì 150 ≤ x ≤ 200 nên x = 180.",
+       "Vậy số cây là 180 cây."
+      ],
+      "1,25"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 5.1",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "ve_hinh",
+     "cn",
+     6,
+     4
+    ],
+    "de": [
+     "a) Vẽ hình chữ nhật ABCD có AB = 6 cm, AD = 4 cm.",
+     "b) Vẽ tất cả các trục đối xứng của hình vừa vẽ."
+    ],
+    "giai": [
+     [
+      "5.1a",
+      [
+       "Vẽ đúng hình chữ nhật ABCD có AB = 6 cm, AD = 4 cm."
+      ],
+      "0,5"
+     ],
+     [
+      "5.1b",
+      [
+       "2 trục đi qua trung điểm hai cạnh đối diện (mỗi trục 0,25 điểm). Đường chéo không phải trục đối xứng."
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 5.2",
+    "phan": "Tự luận",
+    "diem": "1,25",
+    "h": [
+     "manh",
+     "14 m",
+     "9 m",
+     "bồn hoa"
+    ],
+    "de": [
+     "Một mảnh vườn hình chữ nhật dài 14 m, rộng 9 m. Trong vườn có bồn hoa hình vuông cạnh 4 m, phần còn lại trồng rau.",
+     "a) Rào xung quanh và chừa lại một cửa ra vào rộng 2 m. Tính độ dài hàng rào.",
+     "b) Tính diện tích phần đất trồng rau."
+    ],
+    "giai": [
+     [
+      "5.2a",
+      [
+       "Chu vi: (14 + 9) . 2 = 46 (m)",
+       "Hàng rào: 46 − 2 = 44 (m)"
+      ],
+      "0,5"
+     ],
+     [
+      "5.2b",
+      [
+       "Diện tích cả mảnh: 14 . 9 = 126 (m²)",
+       "Diện tích bồn hoa: 4 . 4 = 16 (m²)",
+       "Diện tích phần đất trồng rau: 126 − 16 = 110 (m²)"
+      ],
+      "0,75"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 6",
+    "phan": "Tự luận",
+    "diem": "0,5",
+    "de": [
+     "Một rô-bốt xuất phát từ vạch 0 trên đường ray thẳng: lần 1 sang phải 1 m, lần 2 sang trái 2 m, lần 3 sang phải 3 m, lần 4 sang trái 4 m, cứ như vậy. Sau lần đi thứ 75, rô-bốt cách vạch 0 bao nhiêu mét, ở bên nào?"
+    ],
+    "h": [
+     "truc",
+     [
+      0
+     ]
+    ],
+    "giai": [
+     [
+      "6",
+      [
+       "Sang phải là số dương, sang trái là số âm.",
+       "(1 − 2) + (3 − 4) + … + (73 − 74) + 75",
+       "= (−1) . 37 + 75 = 38. Rô-bốt cách vạch 0 là 38 m, ở bên phải."
+      ],
+      "0,5"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "ten": "Đề ôn B",
+  "cau": [
+   {
+    "nhan": "Câu 1",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Cho tập hợp A = {x ∈ ℕ | 3 &lt; x &lt; 8}. Cách viết nào đúng?"
+    ],
+    "dung": "A = {4; 5; 6; 7}",
+    "sai": [
+     "A = {3; 4; 5; 6; 7}",
+     "A = {4; 5; 6; 7; 8}",
+     "A = {3; 4; 5; 6; 7; 8}"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "Không lấy 3 và 8."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "tap",
+     []
+    ]
+   },
+   {
+    "nhan": "Câu 2",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Trong các số sau, số nào là số nguyên tố?"
+    ],
+    "dung": "37",
+    "sai": [
+     "51",
+     "49",
+     "57"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "51 = 3 . 17; 49 = 7 . 7; 57 = 3 . 19."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "sang"
+    ]
+   },
+   {
+    "nhan": "Câu 3",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Chữ cái in hoa nào sau đây có tâm đối xứng?"
+    ],
+    "dung": "S",
+    "sai": [
+     "U",
+     "V",
+     "K"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "Quay chữ S nửa vòng vẫn được chữ S."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "quay"
+    ]
+   },
+   {
+    "nhan": "Câu 4",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Hình ảnh nào sau đây thể hiện tính đối xứng trong kiến trúc?"
+    ],
+    "dung": "Cổng tam quan cân đối nhìn từ chính diện",
+    "sai": [
+     "Bức tường bị nứt",
+     "Đống gạch vỡ",
+     "Mảng vữa bong tróc"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "Hai nửa cổng đối xứng nhau qua một trục thẳng đứng."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "guong"
+    ]
+   },
+   {
+    "nhan": "Câu 5",
+    "phan": "Trắc nghiệm đúng sai",
+    "diem": "1,0",
+    "de": [
+     "Ở một vùng núi, nhiệt độ buổi sáng là 3 °C dưới 0 °C, đến trưa là 4 °C."
+    ],
+    "y": [
+     [
+      "Nhiệt độ buổi sáng được viết là −3 °C.",
+      true
+     ],
+     [
+      "Số đối của số 4 là −4.",
+      true
+     ],
+     [
+      "Nhiệt độ buổi sáng cao hơn nhiệt độ buổi trưa.",
+      false
+     ],
+     [
+      "Từ 4 °C, nếu giảm 9 °C thì nhiệt độ là −13 °C.",
+      false
+     ]
+    ],
+    "h": [
+     "nhietke"
+    ],
+    "giai": [
+     [
+      "a)",
+      [
+       "Dưới 0 °C dùng số âm."
+      ],
+      "Đúng"
+     ],
+     [
+      "b)",
+      [
+       "4 và −4 là hai số đối nhau."
+      ],
+      "Đúng"
+     ],
+     [
+      "c)",
+      [
+       "−3 < 4."
+      ],
+      "Sai"
+     ],
+     [
+      "d)",
+      [
+       "4 − 9 = −5 (°C)."
+      ],
+      "Sai"
+     ]
+    ],
+    "ghi": "Đúng 1 ý: 0,1 điểm · 2 ý: 0,25 · 3 ý: 0,5 · cả 4 ý: 1,0 điểm."
+   },
+   {
+    "nhan": "Câu 6",
+    "phan": "Trả lời ngắn",
+    "diem": "0,5",
+    "de": [
+     "Tìm số nguyên lớn nhất là ước của −18."
+    ],
+    "kq": "18",
+    "giai": [
+     [
+      "",
+      [
+       "Các ước của −18 gồm cả số dương; lớn nhất là 18."
+      ],
+      "0,5"
+     ]
+    ],
+    "h": [
+     "truc",
+     [
+      0
+     ]
+    ]
+   },
+   {
+    "nhan": "Câu 7",
+    "phan": "Trả lời ngắn",
+    "diem": "0,5",
+    "de": [
+     "Cho hình chữ nhật ABCD có đường chéo AC = 9 cm. Tính tổng độ dài hai đường chéo (đơn vị: cm)."
+    ],
+    "kq": "18",
+    "giai": [
+     [
+      "",
+      [
+       "Hai đường chéo bằng nhau: 9 . 2 = 18."
+      ],
+      "0,5"
+     ]
+    ],
+    "h": [
+     "cn",
+     "",
+     ""
+    ]
+   },
+   {
+    "nhan": "Bài 1",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "truc",
+     [
+      -6,
+      11,
+      -18,
+      0,
+      2,
+      -3
+     ]
+    ],
+    "de": [
+     "Cho các số: −6; 11; −18; 0; 2; −3.",
+     "a) Số nào là số nguyên âm? Số nào là số nguyên dương?",
+     "b) Sắp xếp các số trên theo thứ tự tăng dần."
+    ],
+    "giai": [
+     [
+      "1a",
+      [
+       "Số nguyên âm: −6; −18; −3.",
+       "Số nguyên dương: 11; 2."
+      ],
+      "0,5"
+     ],
+     [
+      "1b",
+      [
+       "Tăng dần: −18; −6; −3; 0; 2; 11.",
+       "(Đúng thứ tự ba số âm được 0,25 điểm.)"
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 2",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "thutu"
+    ],
+    "de": [
+     "Thực hiện phép tính:",
+     "a) (−64) + 28 − (−16)",
+     "b) (−53) . 81 + (−53) . 19"
+    ],
+    "giai": [
+     [
+      "2a",
+      [
+       "= (−64) + 28 + 16",
+       "= −20"
+      ],
+      "0,5"
+     ],
+     [
+      "2b",
+      [
+       "= (−53) . (81 + 19)",
+       "= (−53) . 100 = −5 300"
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 3",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "can",
+     "6x + 11",
+     "−37"
+    ],
+    "de": [
+     "Tìm x, biết:",
+     "a) x ∈ B(11) và 40 &lt; x &lt; 80",
+     "b) 6 . x + 11 = −37 (x ∈ ℤ)"
+    ],
+    "giai": [
+     [
+      "3a",
+      [
+       "B(11) = {0; 11; 22; 33; 44; 55; 66; 77; 88; …}",
+       "Vì 40 &lt; x &lt; 80 nên x ∈ {44; 55; 66; 77}"
+      ],
+      "0,5"
+     ],
+     [
+      "3b",
+      [
+       "6 . x = −37 − 11 = −48",
+       "x = (−48) : 6 = −8"
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 4",
+    "phan": "Tự luận",
+    "diem": "1,25",
+    "de": [
+     "Một tủ sách có khoảng từ 200 đến 300 quyển. Xếp thành từng bó 10 quyển, 16 quyển hoặc 20 quyển đều vừa đủ. Tính số sách."
+    ],
+    "h": [
+     "bo",
+     "10",
+     "16",
+     "20"
+    ],
+    "giai": [
+     [
+      "4",
+      [
+       "Gọi số sách là x (x ∈ ℕ*, 200 ≤ x ≤ 300).",
+       "Vì xếp theo 10, 16, 20 đều vừa đủ nên x ∈ BC(10, 16, 20).",
+       "10 = 2 . 5; 16 = 2<sup>4</sup>; 20 = 2<sup>2</sup> . 5",
+       "BCNN(10, 16, 20) = 2<sup>4</sup> . 5 = 80",
+       "x ∈ B(80); vì 200 ≤ x ≤ 300 nên x = 240.",
+       "Vậy số sách là 240 quyển."
+      ],
+      "1,25"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 5.1",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "ve_hinh",
+     "vuong",
+     5,
+     5
+    ],
+    "de": [
+     "a) Vẽ hình vuông ABCD cạnh 5 cm.",
+     "b) Vẽ tất cả các trục đối xứng của hình vừa vẽ."
+    ],
+    "giai": [
+     [
+      "5.1a",
+      [
+       "Vẽ đúng hình vuông ABCD cạnh 5 cm."
+      ],
+      "0,5"
+     ],
+     [
+      "5.1b",
+      [
+       "4 trục: hai đường chéo và hai đường thẳng đi qua trung điểm hai cạnh đối diện (đúng 2 hoặc 3 trục được 0,25 điểm)."
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 5.2",
+    "phan": "Tự luận",
+    "diem": "1,25",
+    "h": [
+     "manh",
+     "18 m",
+     "11 m",
+     "bồn cây"
+    ],
+    "de": [
+     "Một sân chơi hình chữ nhật dài 18 m, rộng 11 m. Trong sân có bồn cây hình thoi hai đường chéo 8 m và 5 m, phần còn lại lát gạch.",
+     "a) Rào xung quanh và chừa lại một cửa ra vào rộng 4 m. Tính độ dài hàng rào.",
+     "b) Tính diện tích phần sân lát gạch."
+    ],
+    "giai": [
+     [
+      "5.2a",
+      [
+       "Chu vi: (18 + 11) . 2 = 58 (m)",
+       "Hàng rào: 58 − 4 = 54 (m)"
+      ],
+      "0,5"
+     ],
+     [
+      "5.2b",
+      [
+       "Diện tích cả mảnh: 18 . 11 = 198 (m²)",
+       "Diện tích bồn cây: (8 . 5) : 2 = 20 (m²)",
+       "Diện tích phần sân lát gạch: 198 − 20 = 178 (m²)"
+      ],
+      "0,75"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 6",
+    "phan": "Tự luận",
+    "diem": "0,5",
+    "de": [
+     "Bạn Bình bắt đầu với 0 điểm: lượt 1 bị trừ 2 điểm, lượt 2 được cộng 4 điểm, lượt 3 bị trừ 6 điểm, lượt 4 được cộng 8 điểm, cứ như vậy. Sau lượt thứ 75, Bình có bao nhiêu điểm?"
+    ],
+    "h": [
+     "truc",
+     [
+      0
+     ]
+    ],
+    "giai": [
+     [
+      "6",
+      [
+       "(−2 + 4) + (−6 + 8) + … + (−146 + 148) − 150",
+       "= 2 . 37 − 150 = −76. Vậy Bình có −76 điểm."
+      ],
+      "0,5"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "ten": "Đề ôn C",
+  "cau": [
+   {
+    "nhan": "Câu 1",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Tập hợp các chữ cái trong từ “SONG SONG” là"
+    ],
+    "dung": "{S; O; N; G}",
+    "sai": [
+     "{S; O; N; G; S; O; N; G}",
+     "{S; O; N}",
+     "{SONG}"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "Mỗi phần tử chỉ viết một lần."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "tap",
+     []
+    ]
+   },
+   {
+    "nhan": "Câu 2",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Số nào sau đây là bội của 15?"
+    ],
+    "dung": "45",
+    "sai": [
+     "5",
+     "3",
+     "55"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "45 = 15 . 3. Còn 3 và 5 là ước của 15."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "chia",
+     "15"
+    ]
+   },
+   {
+    "nhan": "Câu 3",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Hình nào sau đây có tâm đối xứng?"
+    ],
+    "dung": "Hình lục giác đều",
+    "sai": [
+     "Hình tam giác đều",
+     "Hình thang cân",
+     "Hình ngũ giác đều"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "Tâm đối xứng là giao điểm ba đường chéo chính."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "quay"
+    ]
+   },
+   {
+    "nhan": "Câu 4",
+    "phan": "Trắc nghiệm nhiều lựa chọn",
+    "diem": "0,25",
+    "de": [
+     "Hình ảnh nào sau đây trong tự nhiên thể hiện rõ tính đối xứng?"
+    ],
+    "dung": "Con chuồn chuồn đang dang cánh",
+    "sai": [
+     "Đám mây trên trời",
+     "Hòn đá ven đường",
+     "Vết bùn bắn trên tường"
+    ],
+    "giai": [
+     [
+      "",
+      [
+       "Hai nửa thân và cánh đối xứng nhau."
+      ],
+      "0,25"
+     ]
+    ],
+    "h": [
+     "guong"
+    ]
+   },
+   {
+    "nhan": "Câu 5",
+    "phan": "Trắc nghiệm đúng sai",
+    "diem": "1,0",
+    "de": [
+     "Một cửa hàng tháng Một lỗ 12 triệu đồng, tháng Hai lãi 20 triệu đồng."
+    ],
+    "y": [
+     [
+      "Tiền lỗ tháng Một được biểu diễn bởi số −12 (triệu đồng).",
+      true
+     ],
+     [
+      "Số đối của số 20 là 20.",
+      false
+     ],
+     [
+      "Số −12 nhỏ hơn số 0.",
+      true
+     ],
+     [
+      "Tính cả hai tháng, cửa hàng lãi 8 triệu đồng.",
+      true
+     ]
+    ],
+    "h": [
+     "truc",
+     [
+      -12,
+      20
+     ]
+    ],
+    "giai": [
+     [
+      "a)",
+      [
+       "Lỗ dùng số âm."
+      ],
+      "Đúng"
+     ],
+     [
+      "b)",
+      [
+       "Số đối của 20 là −20."
+      ],
+      "Sai"
+     ],
+     [
+      "c)",
+      [
+       "Mọi số nguyên âm đều nhỏ hơn 0."
+      ],
+      "Đúng"
+     ],
+     [
+      "d)",
+      [
+       "(−12) + 20 = 8."
+      ],
+      "Đúng"
+     ]
+    ],
+    "ghi": "Đúng 1 ý: 0,1 điểm · 2 ý: 0,25 · 3 ý: 0,5 · cả 4 ý: 1,0 điểm."
+   },
+   {
+    "nhan": "Câu 6",
+    "phan": "Trả lời ngắn",
+    "diem": "0,5",
+    "de": [
+     "Tính tổng tất cả các số nguyên là ước của 10."
+    ],
+    "kq": "0",
+    "giai": [
+     [
+      "",
+      [
+       "Các ước đi thành từng cặp số đối nhau nên tổng bằng 0."
+      ],
+      "0,5"
+     ]
+    ],
+    "h": [
+     "truc",
+     [
+      0
+     ]
+    ]
+   },
+   {
+    "nhan": "Câu 7",
+    "phan": "Trả lời ngắn",
+    "diem": "0,5",
+    "de": [
+     "Cho hình vuông ABCD có đường chéo BD = 11 cm. Tính tổng độ dài hai đường chéo (đơn vị: cm)."
+    ],
+    "kq": "22",
+    "giai": [
+     [
+      "",
+      [
+       "Hai đường chéo bằng nhau: 11 . 2 = 22."
+      ],
+      "0,5"
+     ]
+    ],
+    "h": [
+     "da",
+     4
+    ]
+   },
+   {
+    "nhan": "Bài 1",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "truc",
+     [
+      9,
+      -2,
+      -17,
+      0,
+      14,
+      -8
+     ]
+    ],
+    "de": [
+     "Cho các số: 9; −2; −17; 0; 14; −8.",
+     "a) Số nào là số nguyên âm? Số nào là số nguyên dương?",
+     "b) Sắp xếp các số trên theo thứ tự tăng dần."
+    ],
+    "giai": [
+     [
+      "1a",
+      [
+       "Số nguyên âm: −2; −17; −8.",
+       "Số nguyên dương: 9; 14."
+      ],
+      "0,5"
+     ],
+     [
+      "1b",
+      [
+       "Tăng dần: −17; −8; −2; 0; 9; 14.",
+       "(Đúng thứ tự ba số âm được 0,25 điểm.)"
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 2",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "thutu"
+    ],
+    "de": [
+     "Thực hiện phép tính:",
+     "a) (−81) + 46 − (−21)",
+     "b) (−62) . 45 + (−62) . 55"
+    ],
+    "giai": [
+     [
+      "2a",
+      [
+       "= (−81) + 46 + 21",
+       "= −14"
+      ],
+      "0,5"
+     ],
+     [
+      "2b",
+      [
+       "= (−62) . (45 + 55)",
+       "= (−62) . 100 = −6 200"
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 3",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "can",
+     "7x − 5",
+     "−54"
+    ],
+    "de": [
+     "Tìm x, biết:",
+     "a) x ∈ B(13) và 20 &lt; x &lt; 70",
+     "b) 7 . x − 5 = −54 (x ∈ ℤ)"
+    ],
+    "giai": [
+     [
+      "3a",
+      [
+       "B(13) = {0; 13; 26; 39; 52; 65; 78; …}",
+       "Vì 20 &lt; x &lt; 70 nên x ∈ {26; 39; 52; 65}"
+      ],
+      "0,5"
+     ],
+     [
+      "3b",
+      [
+       "7 . x = −54 + 5 = −49",
+       "x = (−49) : 7 = −7"
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 4",
+    "phan": "Tự luận",
+    "diem": "1,25",
+    "de": [
+     "Số học sinh tham gia đồng diễn trong khoảng từ 300 đến 400 em. Xếp hàng 8, hàng 10 hoặc hàng 12 đều vừa đủ. Tính số học sinh."
+    ],
+    "h": [
+     "bo",
+     "8",
+     "10",
+     "12"
+    ],
+    "giai": [
+     [
+      "4",
+      [
+       "Gọi số học sinh là x (x ∈ ℕ*, 300 ≤ x ≤ 400).",
+       "Vì xếp theo 8, 10, 12 đều vừa đủ nên x ∈ BC(8, 10, 12).",
+       "8 = 2<sup>3</sup>; 10 = 2 . 5; 12 = 2<sup>2</sup> . 3",
+       "BCNN(8, 10, 12) = 2<sup>3</sup> . 3 . 5 = 120",
+       "x ∈ B(120); vì 300 ≤ x ≤ 400 nên x = 360.",
+       "Vậy số học sinh là 360 học sinh."
+      ],
+      "1,25"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 5.1",
+    "phan": "Tự luận",
+    "diem": "1,0",
+    "h": [
+     "ve_hinh",
+     "cn",
+     7,
+     4
+    ],
+    "de": [
+     "a) Vẽ hình chữ nhật ABCD có AB = 7 cm, AD = 4 cm.",
+     "b) Vẽ tất cả các trục đối xứng của hình vừa vẽ."
+    ],
+    "giai": [
+     [
+      "5.1a",
+      [
+       "Vẽ đúng hình chữ nhật ABCD có AB = 7 cm, AD = 4 cm."
+      ],
+      "0,5"
+     ],
+     [
+      "5.1b",
+      [
+       "2 trục đi qua trung điểm hai cạnh đối diện (mỗi trục 0,25 điểm). Đường chéo không phải trục đối xứng."
+      ],
+      "0,5"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 5.2",
+    "phan": "Tự luận",
+    "diem": "1,25",
+    "h": [
+     "manh",
+     "16 m",
+     "10 m",
+     "bồn hoa"
+    ],
+    "de": [
+     "Một khu đất hình chữ nhật dài 16 m, rộng 10 m. Trên đó có bồn hoa hình bình hành cạnh đáy 6 m, chiều cao 3 m, phần còn lại trồng cỏ.",
+     "a) Rào xung quanh và chừa lại một cửa ra vào rộng 3 m. Tính độ dài hàng rào.",
+     "b) Tính diện tích phần đất trồng cỏ."
+    ],
+    "giai": [
+     [
+      "5.2a",
+      [
+       "Chu vi: (16 + 10) . 2 = 52 (m)",
+       "Hàng rào: 52 − 3 = 49 (m)"
+      ],
+      "0,5"
+     ],
+     [
+      "5.2b",
+      [
+       "Diện tích cả mảnh: 16 . 10 = 160 (m²)",
+       "Diện tích bồn hoa: 6 . 3 = 18 (m²)",
+       "Diện tích phần đất trồng cỏ: 160 − 18 = 142 (m²)"
+      ],
+      "0,75"
+     ]
+    ]
+   },
+   {
+    "nhan": "Bài 6",
+    "phan": "Tự luận",
+    "diem": "0,5",
+    "de": [
+     "Một chú kiến xuất phát từ vạch 0 trên thước thẳng: lần 1 bò sang trái 1 cm, lần 2 sang phải 2 cm, lần 3 sang trái 3 cm, lần 4 sang phải 4 cm, cứ như vậy. Sau lần bò thứ 121, kiến cách vạch 0 bao nhiêu xăng-ti-mét, ở bên nào?"
+    ],
+    "h": [
+     "truc",
+     [
+      0
+     ]
+    ],
+    "giai": [
+     [
+      "6",
+      [
+       "Sang phải là số dương, sang trái là số âm.",
+       "(−1 + 2) + (−3 + 4) + … + (−119 + 120) − 121",
+       "= 1 . 60 − 121 = −61. Kiến cách vạch 0 là 61 cm, ở bên trái."
+      ],
+      "0,5"
+     ]
+    ]
+   }
+  ]
+ }
+];
+const MAU_TO=["#38bdf8","#f472b6","#fbbf24","#34d399","#a78bfa","#fb923c"];
+const TEN_MUC=["","Biết","Hiểu","Vận dụng"], GIAY=[0,20,40,60], DIEM=[0,10,20,30];
+const KHOA="dautruong6";
+let S={soTo:4,diem:[0,0,0,0,0,0],ls:[],tieng:true}, thu=false;
+try{Object.assign(S,JSON.parse(localStorage.getItem(KHOA))||{})}catch(e){}
+const luu=()=>{if(!thu)try{localStorage.setItem(KHOA,JSON.stringify(S))}catch(e){}};
+let V={man:"bando",c:0,i:0,mo:false,ds:[],dung:[],gio:0,luot:0}, dong=null;
+const $=id=>document.getElementById(id);
+
+/* ---------- âm thanh, pháo giấy ---------- */
+let ac=null;
+function keu(ds,dai){if(!S.tieng||thu)return;try{ac=ac||new AudioContext();ac.resume();ds.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.11;o.frequency.value=f;o.type="triangle";g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+(dai||.25));o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+(dai||.25))})}catch(e){}}
+function phao(){const c=$("phao"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+ const h=[...Array(140)].map((_,k)=>({x:innerWidth/2,y:innerHeight*.6,u:(Math.random()-.5)*18,v:-Math.random()*17-3,m:MAU_TO[k%6]}));let n=0;
+ (function ve(){x.clearRect(0,0,c.width,c.height);h.forEach(p=>{p.x+=p.u;p.y+=p.v;p.v+=.45;x.fillStyle=p.m;x.fillRect(p.x,p.y,9,13)});if(++n<80)requestAnimationFrame(ve);else x.clearRect(0,0,c.width,c.height)})()}
+
+/* tiếng gõ trống, vỗ tay: tạo từ nhiễu, không cần file */
+function on(luc,dai,to,tan){if(!S.tieng||thu)return;try{ac=ac||new AudioContext();ac.resume();
+ const n=Math.floor(ac.sampleRate*dai),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+ const src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();src.buffer=b;f.type="bandpass";f.frequency.value=tan;g.gain.value=to;src.connect(f);f.connect(g);g.connect(ac.destination);src.start(ac.currentTime+luc)}catch(e){}}
+const trong=()=>{for(let k=0;k<22;k++)on(k*.045,.06,.25+k*.025,180)};
+const voTay=()=>{for(let k=0;k<160;k++)on(Math.random()*2.6,.04,.5,900+Math.random()*1800)};
+let NHANH=false, ban=false;
+function che(html,ms,xong){if(thu||NHANH){xong&&xong();return}
+ ban=true;const e=document.createElement("div");e.id="man_che";e.innerHTML=`<div>${html}</div>`;document.body.appendChild(e);
+ let da=false;const dong_lai=()=>{if(da)return;da=true;e.remove();ban=false;xong&&xong()};e.onclick=dong_lai;setTimeout(dong_lai,ms)}
+const chuChay=t=>t.split(" ").map((w,k)=>`<span class="tu" style="--k:${k}">${w}</span>`).join(" ");
+const viTri=d=>Math.min(100,d/Math.max(300,...S.diem)*100);
+const XE=["🚗","🚕","🚙","🚌","🚓","🚒"];
+const duongDua=()=>`<div class="kinh dua">${[...Array(S.soTo)].map((_,k)=>`<div class="lan"><span style="color:${MAU_TO[k]}">Tổ ${k+1}</span><div class="duong"><span class="xe" data-den="${viTri(S.diem[k])}" style="left:${(V.cu||[])[k]??viTri(S.diem[k])}%"><i>${XE[k]}</i></span></div><span>${S.diem[k]}</span></div>`).join("")}</div>`;
+/* thu nhỏ vừa màn hình để không phải cuộn */
+function vua(){const a=$("app");a.style.zoom=1;if(innerWidth<=900)return;const h=a.scrollHeight+48;if(h>innerHeight)a.style.zoom=Math.max(.62,innerHeight/h)}
+addEventListener("resize",vua);
+
+/* ---------- hình minh hoạ ---------- */
+const T=(x,y,t,s,m,a)=>`<text x="${x}" y="${y}" font-size="${s||20}" fill="${m||'#f8fafc'}" font-weight="800" text-anchor="${a||'middle'}" font-family="Segoe UI,Arial">${t}</text>`;
+const R=(x,y,w,h,f,s,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r||0}" fill="${f}" stroke="${s||'none'}" stroke-width="3"/>`;
+const L=(a,b,c,d,m,w,n)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${m||'#f8fafc'}" stroke-width="${w||3}" ${n?'stroke-dasharray="9 7"':''}/>`;
+const C=(x,y,r,f,s)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s||'none'}" stroke-width="3"/>`;
+const P=(d,f,s)=>`<polygon points="${d}" fill="${f}" stroke="${s||'#f8fafc'}" stroke-width="4" stroke-linejoin="round"/>`;
+const E=(x,y,t,s)=>`<text x="${x}" y="${y}" font-size="${s||40}" text-anchor="middle">${t}</text>`;
+const khung=b=>`<svg viewBox="0 0 400 260" role="img" aria-label="Hình minh hoạ">${b}</svg>`;
+const dinh=(n,r,cx,cy,g)=>[...Array(n)].map((_,k)=>{const a=(g-90+360*k/n)*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]});
+const dg=p=>p.map(q=>q.map(v=>v.toFixed(1)).join(",")).join(" ");
+const HINH={
+ ve_hinh:(r,loai,a,b)=>{if(!r)return E(200,150,"📐",110)+T(200,215,"Vẽ vào vở",28,"#fde68a");const w=loai=="vuong"?170:260,h=loai=="vuong"?170:150,x=200-w/2,y=130-h/2;return R(x,y,w,h,"#34d39944","#fff")+L(200,y-18,200,y+h+18,"#67e8f9",3,1)+L(x-18,130,x+w+18,130,"#67e8f9",3,1)+(loai=="vuong"?L(x-12,y-12,x+w+12,y+h+12,"#67e8f9",3,1)+L(x+w+12,y-12,x-12,y+h+12,"#67e8f9",3,1):"")+T(x-14,y-4,"A",22)+T(x+w+14,y-4,"B",22)+T(x+w+14,y+h+20,"C",22)+T(x-14,y+h+20,"D",22)},
+ manh:(r,a,b,bon)=>R(40,40,300,170,"#16a34a88","#fff")+R(145,90,90,70,"#f472b6","#fff")+T(190,132,bon,18,"#0f1330")+T(190,242,a,26,"#fde68a")+T(372,132,b,22,"#fde68a"),
+ bo:(r,...d)=>E(200,95,"📦",75)+T(200,150,"Xếp vừa đủ, không thừa",26,"#c4b5fd")+d.map((s,k)=>C(90+k*110,205,38,"#a78bfa","#fff")+T(90+k*110,217,s,34,"#0f1330")).join(""),
+ tap:(r,v)=>!v.length?`<ellipse cx="200" cy="130" rx="170" ry="90" fill="#38bdf833" stroke="#38bdf8" stroke-width="4"/>`+T(200,165,"{ … }",70,"#fde68a"):`<ellipse cx="200" cy="140" rx="175" ry="90" fill="#38bdf833" stroke="#38bdf8" stroke-width="4"/>${T(45,55,"A",40,"#38bdf8")}`+(r?v.map((_,k)=>C(80+k*60,140+(k%2?22:-18),25,"#fbbf24")+T(80+k*60,148+(k%2?22:-18),k,24,"#0f1330")).join(""):T(200,170,"?",90,"#fde68a")),
+ dongho:()=>C(200,130,115,"#fef3c7","#fbbf24")+["XII","I","II","III","IV","V","VI","VII","VIII","IX","X","XI"].map((s,k)=>{const a=(k*30-90)*Math.PI/180;return T(200+92*Math.cos(a),137+92*Math.sin(a),s,19,"#1e1b4b")}).join("")+L(200,130,200,65,"#1e1b4b",6)+L(200,130,245,150,"#ec4899",6)+C(200,130,8,"#1e1b4b"),
+ hang:(r,so)=>["Nghìn","Trăm","Chục","Đơn vị"].map((t,k)=>R(22+k*92,60,80,40,"#38bdf855","#38bdf8",8)+T(62+k*92,87,t,17)+R(22+k*92,110,80,90,so[k]=="5"?"#fbbf24":"#ffffff18","#fff",10)+T(62+k*92,170,so[k],48,so[k]=="5"?"#0f1330":"#fff")).join(""),
+ khoi:(r,a,b)=>[...Array(a*b)].map((_,k)=>{const x=80+(k%b)*85,y=40+Math.floor(k/b)*95;return P(`${x},${y+20} ${x+20},${y} ${x+80},${y} ${x+60},${y+20}`,"#c4b5fd")+P(`${x+60},${y+20} ${x+80},${y} ${x+80},${y+55} ${x+60},${y+75}`,"#7c3aed")+R(x,y+20,60,55,"#a78bfa","#fff")}).join(""),
+ thutu:r=>T(200,70,"Thứ tự thực hiện",26,"#fde68a")+[["( )","#a78bfa"],["aⁿ","#38bdf8"],["· :","#34d399"],["+ −","#fb923c"]].map((s,k)=>R(18+k*96,110,76,76,s[1],"#fff",16)+T(56+k*96,160,s[0],32,"#0f1330")+(k<3?T(104+k*96,158,"›",34):"")).join(""),
+ can:(r,a,b)=>L(60,90,340,90,"#fbbf24",8)+P("200,95 170,220 230,220","#f59e0b")+[[90,a],[310,b]].map(q=>L(q[0],90,q[0],140)+R(q[0]-70,140,140,54,"#38bdf8","#fff",12)+T(q[0],176,q[1],26,"#0f1330")).join(""),
+ mua:()=>E(90,120,"📘",80)+T(90,165,"6 × 12 000đ",22)+E(240,120,"🖊️",80)+T(240,165,"4 × 7 000đ",22)+E(345,120,"💵",64)+T(200,230,"Đưa: 200 000đ",28,"#fde68a"),
+ dientich2:(r,h,a,b)=>R(60,60,200,130,"#38bdf877","#fff")+R(260,60,110,130,"#f472b677","#fff")+T(35,133,h,28,"#fde68a")+T(160,225,a,28,"#38bdf8")+T(315,225,b,28,"#f472b6"),
+ xe:()=>E(110,120,"🚌",100)+E(285,120,"🚌",100)+T(200,175,"320 học sinh",32,"#fde68a")+T(200,220,"Mỗi xe nhiều nhất 45 bạn",23),
+ chia:(r,...d)=>E(200,90,"🔍",70)+T(200,150,"Dấu hiệu chia hết",28,"#c4b5fd")+d.map((s,k)=>{const x=200+(k-(d.length-1)/2)*110;return C(x,205,38,"#a78bfa","#fff")+T(x,217,s,36,"#0f1330")}).join(""),
+ sang:r=>[...Array(20)].map((_,k)=>{const n=k+2,nt=[2,3,5,7,11,13,17,19].includes(n),x=65+(k%5)*68,y=35+Math.floor(k/5)*62;return C(x,y,26,r&&nt?"#fbbf24":"#ffffff22","#fff")+T(x,y+8,n,22,r&&nt?"#0f1330":"#fff")}).join(""),
+ cay:(r,n)=>T(200,45,n,40,"#fde68a")+L(185,55,130,100)+L(215,55,270,100)+[[130,125],[270,125]].map((q,k)=>C(q[0],q[1],28,r?(k?"#a78bfa":"#fbbf24"):"#a78bfa","#fff")+T(q[0],q[1]+9,r?(k?30:2):"?",26,"#0f1330")).join("")+(r?L(255,150,215,190)+L(285,150,325,190)+C(205,215,26,"#fbbf24")+T(205,224,2,26,"#0f1330")+C(335,215,26,"#a78bfa")+T(335,224,15,24,"#0f1330")+T(110,235,"15 = 3 · 5",24):""),
+ venn:(r,a,b)=>C(150,140,100,"#38bdf855","#38bdf8")+C(250,140,100,"#f472b655","#f472b6")+T(95,40,a,32,"#38bdf8")+T(305,40,b,32,"#f472b6")+T(200,148,"chung",22,"#fde68a"),
+ qua:()=>E(80,110,"🎁",80)+E(200,110,"🎁",80)+E(320,110,"🎁",80)+T(200,175,"48 bút  ·  36 vở",32,"#fde68a")+T(200,220,"Mỗi phần như nhau",23),
+ lich:()=>[["An","8 ngày","#38bdf8"],["Bình","10 ngày","#f472b6"]].map((q,k)=>R(35+k*180,40,150,170,"#fff","",16)+R(35+k*180,40,150,50,q[2],"",16)+T(110+k*180,75,q[0],28,"#0f1330")+T(110+k*180,140,"cứ",22,"#334155")+T(110+k*180,180,q[1],30,"#0f1330")).join(""),
+ hs:()=>[...Array(30)].map((_,k)=>C(55+(k%10)*32,60+Math.floor(k/10)*40,12,["#38bdf8","#f472b6","#34d399"][Math.floor(k/10)])).join("")+T(200,205,"Hàng 6 · hàng 8 · hàng 10",26)+T(200,242,"200 < số HS < 300",24,"#fde68a"),
+ nhietke:()=>R(180,20,40,190,"#fff","",20)+C(200,215,34,"#38bdf8","#fff")+R(190,165,20,45,"#38bdf8")+[10,5,0,-5,-10].map((v,k)=>L(222,50+k*32,238,50+k*32,"#fff",v?3:6)+T(265,57+k*32,v==0?"0 °C":"",22)).join("")+E(90,140,"❄️",80),
+ truc:(r,ds)=>{const lo=Math.min(-10,...ds)-2,hi=Math.max(10,...ds)+2,x=v=>25+(v-lo)*350/(hi-lo);return L(10,140,390,140,"#fff",4)+P("390,140 376,132 376,148","#fff")+[0].map(v=>L(x(v),128,x(v),152,"#fde68a",5)+T(x(v),185,"0",24,"#fde68a")).join("")+(ds.length>2&&!r?T(200,215,"Số nào nằm bên phải nhất?",22):ds.map((v,k)=>C(x(v),140,10,"#fb7185","#fff")+T(x(v),k%2?190:112,String(v).replace("-","−"),22,"#fecdd3")).join(""))+T(200,55,"Trục số",28,"#fb7185")},
+ dau:()=>[["(+)·(+)","+"],["(−)·(−)","+"],["(+)·(−)","−"],["(−)·(+)","−"]].map((q,k)=>{const x=25+(k%2)*185,y=35+Math.floor(k/2)*100;return R(x,y,165,80,"#ffffff18","#fb7185",14)+T(x+82,y+50,q[0]+" → ?",24)}).join(""),
+ ngoac:()=>T(200,110,"− ( a − b )",52,"#fde68a")+T(200,170,"=  ?",48)+E(200,235,"🧩",50),
+ tau:()=>R(0,60,400,200,"#0369a1aa")+L(0,60,400,60,"#7dd3fc",5)+T(60,48,"0 m",22)+`<ellipse cx="210" cy="140" rx="85" ry="34" fill="#fbbf24"/>`+R(190,88,45,28,"#f59e0b","",8)+[180,210,240].map(x=>C(x,140,10,"#0f1330","#fff")).join("")+T(70,148,"−20 m",24)+L(340,140,340,225,"#fde68a",5)+P("340,235 328,215 352,215","#fde68a","#fde68a")+T(280,205,"15 m",24),
+ da:(r,n)=>{const p=dinh(n,110,200,n==3?150:130,n==6?30:0);return P(dg(p),"#34d39955")+(r&&n==6?[0,1,2].map(k=>L(...p[k],...p[k+3],"#fbbf24",4)).join(""):"")+(r&&n==3?T(200,120,"60°",22,"#fde68a")+T(145,195,"60°",22,"#fde68a")+T(255,195,"60°",22,"#fde68a"):"")},
+ bon:()=>P("30,30 160,30 160,105 30,105","#38bdf855")+P("295,15 370,70 295,125 220,70","#f472b655")+P("70,160 180,160 150,235 40,235","#fbbf2455")+P("250,160 330,160 370,235 210,235","#34d39955"),
+ cn:(r,a,b)=>R(70,50,260,150,"#34d39955","#fff")+T(200,235,a,28,"#fde68a")+T(365,135,b,28,"#fde68a"),
+ thoi:(r,a,b)=>P("200,20 340,130 200,240 60,130","#34d39944")+L(200,20,200,240,"#fbbf24",4,1)+L(60,130,340,130,"#38bdf8",4,1)+T(235,75,a,24,"#fbbf24")+T(125,120,b,24,"#38bdf8"),
+ thang:(r,a,b,h)=>P("130,55 270,55 350,200 50,200","#34d39955")+L(130,55,130,200,"#fbbf24",4,1)+T(200,40,a,26,"#fde68a")+T(200,238,b,26,"#fde68a")+T(168,135,h,24,"#fbbf24"),
+ binhhanh:(r,a,h)=>P("110,55 370,55 290,200 30,200","#34d39955")+L(110,55,110,200,"#fbbf24",4,1)+T(160,238,a,28,"#fde68a")+T(145,135,h,26,"#fbbf24"),
+ gach:()=>[...Array(36)].map((_,k)=>R(110+(k%6)*30,25+Math.floor(k/6)*30,30,30,(k+Math.floor(k/6))%2?"#fb923c":"#fed7aa","#0f1330")).join("")+T(200,240,"Sân 6 m · gạch 40 cm",24,"#fde68a"),
+ vuon:()=>R(50,40,300,170,"#16a34a88","#fff")+R(150,90,66,66,"#f472b6","#fff")+E(183,137,"🌸",36)+T(200,242,"20 m",26,"#fde68a")+T(375,132,"12 m",20,"#fde68a")+T(183,182,"4 m",22),
+ truc_dx:(r,n)=>{const p=dinh(n,108,200,n==3?150:130,n==4?45:n==6?30:0),cx=200,cy=n==3?150:130;let s=P(dg(p),"#fbbf2444");if(r)for(let k=0;k<n;k++){const a=(-90+180*k/n)*Math.PI/180;s+=L(cx-125*Math.cos(a),cy-125*Math.sin(a),cx+125*Math.cos(a),cy+125*Math.sin(a),"#67e8f9",3,1)}return s},
+ tron:r=>C(200,130,105,"#fbbf2444","#fff")+(r?C(200,130,9,"#67e8f9")+T(200,115,"O",28,"#67e8f9"):T(200,140,"?",44)),
+ guong:()=>E(120,150,"🦋",110)+L(250,30,250,230,"#67e8f9",4,1)+T(315,145,"?",90,"#fde68a")+T(200,248,"Gấp đôi có trùng khít?",22),
+ quay:()=>E(200,165,"🔄",120)+T(200,235,"Quay nửa vòng (180°)",26,"#fde68a"),
+ haitinh:()=>E(110,150,"🦋",95)+E(290,150,"🔄",95)+T(200,225,"Gấp đôi  và  quay nửa vòng",25,"#fde68a"),
+ thangcan:r=>P("130,55 270,55 340,210 60,210","#fbbf2444")+(r?L(200,30,200,235,"#67e8f9",4,1):"")
+};
+const ve=(h,r)=>khung(HINH[h[0]](r,...h.slice(1)));
+const BIA=[["tap",[0,1,2,3,4]],["venn","12","18"],["truc",[-5,3]],["thang","a","b","h"],["truc_dx",6]];
+const ROBOT=`<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="4" x2="32" y2="14" stroke="#fff" stroke-width="3"/><circle cx="32" cy="6" r="5" fill="#f472b6"/><rect x="8" y="14" width="48" height="40" rx="14" fill="#67e8f9"/><circle cx="23" cy="31" r="6" fill="#0f1330"/><circle cx="41" cy="31" r="6" fill="#0f1330"/><path d="M22 43q10 8 20 0" stroke="#0f1330" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+
+/* ---------- màn hình ---------- */
+const dau=nut=>`<header>${ROBOT}<h1>ĐẤU TRƯỜNG TOÁN 6</h1>${thu?'<span class="thu">DỮ LIỆU THỬ</span>':''}<span class="gian"></span>${nut}<button onclick="tieng()" title="Bật, tắt tiếng">${S.tieng?"🔊":"🔇"}</button></header>`;
+const veDiem=()=>{const m=Math.max(10,...S.diem.slice(0,S.soTo));return [...Array(S.soTo)].map((_,k)=>`<div class="hang"><b style="color:${MAU_TO[k]}">Tổ ${k+1}</b><div class="cot"><span style="width:${S.diem[k]/m*100}%;background:${MAU_TO[k]}"></span></div><b>${S.diem[k]}</b></div>`).join("")};
+function manBanDo(){return dau(`<button class="chinh" onclick="di('deds')">📝 Đề ôn cuối kì</button><button onclick="di('tongket')">📊 Tổng kết</button>`)+
+ `<div class="man"><div class="chang">${DL.chuong.map((c,k)=>`<button class="kinh the" style="--c:${c.mau}" onclick="choi(${k})">${ve(BIA[k],true)}<b>Chặng ${k+1}</b><b style="color:${c.mau}">${c.ten}</b><small>${c.du} · ${c.cau.length} câu</small></button>`).join("")}
+ <div class="kinh the" style="--c:#f472b6"><b>🏆 Bảng đua</b><div style="width:100%">${veDiem()}</div></div></div>
+ <div class="kinh to">Số tổ thi: <div class="chon">${[2,3,4,5,6].map(n=>`<button class="${S.soTo==n?'bat':''}" onclick="datTo(${n})">${n}</button>`).join("")}</div><span class="gian"></span><button onclick="xoaDiem()">↺ Điểm về 0</button></div></div>`}
+function manCau(){const ch=DL.chuong[V.c],q=V.ds[V.i];
+ return dau(`<button onclick="di('bando')">🗺️ Bản đồ</button>`)+`<div class="man ${V.mo?'da':''}" style="--c:${ch.mau}">
+ <div class="thanh"><span class="muc">${TEN_MUC[q.m]} · +${diemCau(q)}</span>${q.x2?'<span class="x2">⭐ NHÂN ĐÔI</span>':""}<b style="font-size:22px">${ch.ten}</b>${V.ds.map((_,k)=>`<span class="cham ${k==V.i?'nay':k<V.i?'qua':''}"></span>`).join("")}<span class="gian"></span><span class="gio" id="gio">${V.mo?"✔":V.gio}</span></div>
+ <div class="luoi"><div class="kinh de">${chuChay(q.q)}</div><div class="kinh hinh">${ve(q.h,V.mo)}</div></div>
+ <div class="pa">${q.pa.map((p,k)=>`<div class="o ${V.mo?(k==q.d?'dung':'mo'):''}" style="--n:${MAU_TO[k]}"><i>${"ABCD"[k]}</i>${p}</div>`).join("")}</div>
+ ${V.mo?`<div class="luoi"><div class="kinh giai"><ol>${q.g.map(s=>`<li>${s}</li>`).join("")}</ol><div class="nham">⚠️ <b>Hay nhầm:</b> ${q.n}</div></div>
+ <div class="kinh giai"><b>Tổ nào trả lời đúng?</b><div class="chon" style="margin:10px 0">${[...Array(S.soTo)].map((_,k)=>`<button class="${V.dung[k]?'bat':''}" onclick="chamTo(${k})">Tổ ${k+1}</button>`).join("")}</div><button class="chinh" onclick="tiep()">${V.i<V.ds.length-1?"Ghi điểm · Câu tiếp ➜":"Ghi điểm · Kết thúc chặng 🏁"}</button></div></div>`
+ :`<div class="cuoi"><button class="chinh" onclick="hien()">👀 Hiện đáp án</button><button onclick="dungGio()">${dong?"⏸ Dừng giờ":"▶ Chạy giờ"}</button><span style="color:var(--mo);font-size:19px">Các tổ giơ thẻ A, B, C, D · Phím cách: hiện đáp án</span></div>${duongDua()}`}</div>`}
+function manDiem(){const x=[...Array(S.soTo)].map((_,k)=>[k,S.diem[k]]).sort((a,b)=>b[1]-a[1]);
+ const hangCua=d=>x.filter(a=>a[1]>d).length;
+ const buc=[1,0,2].filter(i=>x[i]).map(i=>{const[k,d]=x[i],h=Math.min(2,hangCua(d));return `<div class="bac" style="height:${[225,190,165][h]}px;background:${MAU_TO[k]};animation-delay:${[1,.5,.1][h]}s"><span style="font-size:46px">${["🥇","🥈","🥉"][h]}</span>Tổ ${k+1}<span>${d}</span></div>`}).join("");
+ return dau(`<button onclick="di('tongket')">📊 Tổng kết</button>`)+`<div class="man kinh giai" style="text-align:center"><h2>🏆 Xong chặng: ${DL.chuong[V.c].ten}</h2>
+ <p style="color:var(--vang);font-size:30px">Dẫn đầu: ${x.filter(a=>a[1]==x[0][1]).map(a=>"Tổ "+(a[0]+1)).join(", ")}</p><div class="buc">${buc}</div>${duongDua()}<div class="cuoi" style="justify-content:center"><button class="chinh" onclick="di('bando')">Chọn chặng tiếp 🗺️</button><button onclick="phao();voTay()">👏 Vỗ tay</button></div></div>`}
+function manTongKet(){const pt=a=>a?Math.round(a.d/a.t*100):null;
+ const hang=DL.chuong.map((c,k)=>{const l=S.ls.filter(a=>a.c==k&&a.t),dauT=pt(l[0]),sau=l.length>1?pt(l[l.length-1]):null,moi=sau??dauT;
+ return `<tr><td><b style="color:${c.mau}">${c.ten}</b></td><td style="width:34%"><div class="cot"><span style="width:${moi||0}%;background:${c.mau}"></span></div></td><td>${dauT==null?"—":dauT+"%"}</td><td>${sau==null?"—":sau+"%"}</td><td>${moi==null?"Chưa ôn":moi<50?"🔴 Cần ôn lại":moi<75?"🟡 Luyện thêm":"🟢 Khá chắc"}</td></tr>`}).join("");
+ return dau(`<button onclick="di('bando')">🗺️ Bản đồ</button>`)+`<div class="man kinh giai"><h2>📊 Lớp còn yếu phần nào?</h2><p style="color:var(--mo)">Tỉ lệ lượt tổ trả lời đúng trên máy này.</p><table class="bang"><tr><th>Chặng</th><th></th><th>Lượt ôn đầu</th><th>Lượt gần nhất</th><th>Gợi ý</th></tr>${hang}</table>
+ <div class="cuoi"><button class="chinh" onclick="xuat()">⬇ Xuất CSV</button><button onclick="xoaHet()">🗑 Xoá kết quả (lớp khác)</button></div></div>`}
+let khoaCu="";
+function veMan(){const khoa=[V.man,V.c,V.i,V.mo,K.d,K.i,K.mo].join();$("app").classList.toggle("moi",khoa!=khoaCu);khoaCu=khoa;
+ $("app").innerHTML={bando:manBanDo,cau:manCau,diem:manDiem,tongket:manTongKet,deds:manDeDS,de:manDe}[V.man]();vua();
+ const xe=document.querySelectorAll(".xe");if(xe.length){void document.body.offsetWidth;setTimeout(()=>xe.forEach(e=>e.style.left=e.dataset.den+"%"),60);V.cu=S.diem.map(viTri)}}
+
+/* ---------- đề ôn theo ma trận ---------- */
+let K={d:0,i:0,mo:false,con:5400,chay:null,th:[]};
+const phut=()=>`${Math.floor(K.con/60)}:${String(K.con%60).padStart(2,"0")}`;
+function manDeDS(){return dau(`<button onclick="di('bando')">🗺️ Bản đồ</button>`)+`<div class="man"><div class="chang">${DE.map((d,k)=>`<button class="kinh the" style="--c:${MAU_TO[k]}" onclick="moDe(${k})">${khung(E(200,170,"📝",140))}<b style="color:${MAU_TO[k]}">${d.ten}</b><small>90 phút · 10 điểm · Trắc nghiệm 3,0 + Tự luận 7,0</small></button>`).join("")}</div></div>`}
+function manDe(){const d=DE[K.d],c=d.cau[K.i];
+ let than="";
+ if(c.dung!=null)than=`<div class="pa">${K.th.map((p,k)=>`<div class="o ${K.mo?(p==c.dung?'dung':'mo'):''}" style="--n:${MAU_TO[k]}"><i>${"ABCD"[k]}</i>${p}</div>`).join("")}</div>`;
+ else if(c.y)than=`<div class="pa">${c.y.map((y,k)=>`<div class="o" style="--n:${MAU_TO[k]}"><i>${"abcd"[k]}</i><span>${y[0]}</span>${K.mo?`<span class="gian"></span><span class="nhan ${y[1]?'d':'s'}">${y[1]?"Đúng":"Sai"}</span>`:""}</div>`).join("")}</div>`;
+ else if(c.kq!=null)than=`<div class="pa"><div class="o ${K.mo?'dung':''}" style="--n:#fbbf24"><i>✎</i>Đáp số: ${K.mo?c.kq:"……"}</div></div>`;
+ const giai=K.mo?`<div class="kinh giai">${c.giai.map(g=>`<div class="dong"><b>${g[0]}</b><div>${g[1].join("<br>")}</div><span class="nhan">${g[2]}</span></div>`).join("")}${c.ghi?`<div class="nham">${c.ghi}</div>`:""}</div>`:"";
+ return dau(`<button onclick="di('deds')">📝 Chọn đề</button>`)+`<div class="man ${K.mo?'da':''}" style="--c:${MAU_TO[K.d]}">
+ <div class="thanh"><span class="muc">${c.nhan} · ${c.diem} điểm</span><b style="font-size:22px">${d.ten} · ${c.phan}</b><span class="gian"></span><button onclick="gioDe()">${K.chay?"⏸":"▶"} 90 phút</button><span class="gio" id="gio">${phut()}</span></div>
+ <div class="thanh">${d.cau.map((x,k)=>`<button class="so ${k==K.i?'bat':''}" onclick="cauDe(${k})">${x.nhan.replace("Câu ","C").replace("Bài ","B")}</button>`).join("")}</div>
+ <div class="luoi"><div class="kinh de ${c.de.join("").length>170?'dai':''}">${c.de.map(l=>`<p>${l}</p>`).join("")}</div><div class="kinh hinh">${ve(c.h,K.mo)}</div></div>${than}
+ <div class="cuoi"><button onclick="cauDe(${K.i-1})">⬅ Câu trước</button><button class="chinh" onclick="moDapAn()">${K.mo?"🙈 Ẩn đáp án":"👀 Đáp án, biểu điểm"}</button><button onclick="cauDe(${K.i+1})">Câu sau ➜</button></div>${giai}</div>`}
+function moDe(d){tatDe();K={d,i:0,mo:false,con:5400,chay:null,th:[]};V.man="de";cauDe(0)}
+function cauDe(i){const ds=DE[K.d].cau;if(i<0||i>=ds.length)return;K.i=i;K.mo=false;const c=ds[i];K.th=c.dung!=null?(thu?[c.sai[0],c.dung,c.sai[1],c.sai[2]]:tronDS([c.dung,...c.sai])):[];veMan();scrollTo(0,0)}
+function moDapAn(){K.mo=!K.mo;if(K.mo)keu([523,659,784]);veMan()}
+function tatDe(){clearInterval(K.chay);K.chay=null}
+function gioDe(){if(K.chay)tatDe();else K.chay=setInterval(()=>{if(K.con>0)K.con--;if(!K.con){tatDe();keu([300,220,300],.5)}const e=$("gio");if(e&&V.man=="de")e.textContent=phut()},1000);veMan()}
+addEventListener("keydown",e=>{if(V.man!="de")return;if(e.code=="Space"){e.preventDefault();moDapAn()}else if(e.key=="ArrowRight")cauDe(K.i+1);else if(e.key=="ArrowLeft")cauDe(K.i-1)});
+
+/* ---------- điều khiển ---------- */
+const tronDS=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const soanCau=(q,xao)=>{const th=xao?tronDS([0,1,2,3]):[1,0,2,3];return{...q,pa:th.map(k=>q.a[k]),d:th.indexOf(0)}};
+function tat(){clearInterval(dong);dong=null}
+function chay(){tat();dong=setInterval(()=>{V.gio--;const e=$("gio");if(e){e.textContent=Math.max(0,V.gio);e.classList.toggle("gap",V.gio<=10)}if(V.gio>10)keu([V.gio%2?392:523],.07);else if(V.gio>0)keu([660,0.1,660],.08);if(V.gio<=0){tat();keu([300,220],.4);veMan()}},1000)}
+function moCau(i){V.i=i;V.mo=false;V.dung=[];V.gio=GIAY[V.ds[i].m];V.man="cau";veMan();scrollTo(0,0);
+ const bat=()=>{if(V.man=="cau"&&V.i==i&&!V.mo&&!thu){chay();veMan()}};
+ if(V.ds[i].x2){keu([523,659,784,1047,1319],.2);che("<b>⭐ NHÂN ĐÔI ⭐</b><span>Câu may mắn: trả lời đúng được gấp đôi điểm!</span>",2200,bat)}else bat()}
+const diemCau=q=>DIEM[q.m]*(q.x2?2:1);
+function choi(c){khoaCu="";V.c=c;V.ds=DL.chuong[c].cau.map(q=>soanCau(q,true)).sort((a,b)=>a.m-b.m);V.luot=S.ls.push({c,ngay:new Date().toLocaleDateString("vi-VN"),d:0,t:0})-1;
+ tronDS([1,2,3,4,5,6,7,8]).slice(0,2).forEach(k=>V.ds[k].x2=true);
+ const mo_dau=n=>{if(n){keu([440],.2);che(`<span>CHẶNG ${c+1} · ${DL.chuong[c].ten}</span><b>${n}</b>`,750,()=>mo_dau(n-1))}else{keu([880,1175],.35);moCau(0)}};
+ if(NHANH||thu)moCau(0);else{V.man="bando";mo_dau(3)}}
+function hien(){if(V.mo||ban)return;tat();const xong=()=>{ban=false;V.mo=true;keu([523,659,784,1047],.4);veMan();phao()};
+ if(NHANH||!S.tieng)xong();else{ban=true;trong();setTimeout(xong,1000)}}
+function dungGio(){if(dong)tat();else if(V.gio>0)chay();veMan()}
+function chamTo(k){V.dung[k]=!V.dung[k];keu([V.dung[k]?880:330],.12);veMan()}
+function tiep(){if(!V.mo||V.man!="cau")return;const q=V.ds[V.i],l=S.ls[V.luot];for(let k=0;k<S.soTo;k++){if(V.dung[k]){S.diem[k]+=diemCau(q);l.d++}l.t++}luu();if(V.i<V.ds.length-1)moCau(V.i+1);else{V.man="diem";veMan();phao();keu([523,523,523,698,880,1047],.35);voTay();setTimeout(phao,900)}}
+function di(m){tat();V.man=m;veMan()}
+function datTo(n){S.soTo=n;luu();veMan()}
+function tieng(){S.tieng=!S.tieng;luu();veMan()}
+function xoaDiem(){if(confirm("Đưa điểm các tổ về 0?")){S.diem=[0,0,0,0,0,0];V.cu=null;luu();veMan()}}
+function xoaHet(){if(confirm("Xoá điểm và toàn bộ kết quả ôn trên máy này? Nên Xuất CSV trước.")){S.diem=[0,0,0,0,0,0];S.ls=[];luu();veMan()}}
+function xuat(){const d=["Ngày,Chặng,Lượt đúng,Tổng lượt"].concat(S.ls.filter(a=>a.t).map(a=>[a.ngay,DL.chuong[a.c].ten,a.d,a.t].join(",")),[""],S.diem.slice(0,S.soTo).map((v,k)=>`Tổ ${k+1},${v}`));
+ const u=URL.createObjectURL(new Blob(["﻿"+d.join("\r\n")],{type:"text/csv"})),a=document.createElement("a");a.href=u;a.download="dau-truong-toan6.csv";a.click();URL.revokeObjectURL(u)}
+addEventListener("keydown",e=>{if(V.man!="cau"||ban)return;if(e.code=="Space"){e.preventDefault();hien()}else if(V.mo){const k=+e.key-1;if(k>=0&&k<S.soTo)chamTo(k);else if(e.key=="Enter"){e.preventDefault();tiep()}}});
+
+/* chế độ chụp: #cau&c=3&i=4 · #dap-an&c=1&i=3 · #bang-diem&mau=1 · #tong-ket&mau=1 */
+(function(){const h=location.hash.slice(1);if(!h)return veMan();const[m,...r]=h.split("&"),t=Object.fromEntries(r.map(s=>s.split("=")));thu=true;document.body.classList.add("chup");
+ S={soTo:4,diem:[120,150,100,130,0,0],tieng:true,ls:[{c:0,d:20,t:36},{c:1,d:14,t:36},{c:0,d:29,t:36},{c:2,d:24,t:36}]};
+ V.c=+t.c||0;if(m=="cau"||m=="dap-an"){V.ds=DL.chuong[V.c].cau.map(q=>soanCau(q,false));moCau(+t.i||0);if(m=="dap-an"){V.mo=true;V.dung=[true,false,true,true];veMan()}}
+ else if(m=="de"){moDe(+t.d||0);cauDe(+t.i||0);if(t.mo){K.mo=true;veMan()}}
+ else if(m=="de-on"){V.man="deds";veMan()}
+ else{V.man={"bang-diem":"diem","tong-ket":"tongket"}[m]||"bando";veMan()}})();
+</script>
+</body>
+</html>
